@@ -1,0 +1,11 @@
+{
+  "success_once_new": true,
+  "success_end_new": true,
+  "late_failure": true,
+  "sustained_elevation": true,
+  "first_success_step_new": true,
+  "longest_elevation_samples": true,
+  "episodes_compared": 4500,
+  "nine_training_seed_rows": 9,
+  "timing_counts_partition": true
+}

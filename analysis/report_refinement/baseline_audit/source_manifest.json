@@ -1,0 +1,85 @@
+[
+  {
+    "file": "sources/ppo.py",
+    "url": "https://github.com/mani-skill/ManiSkill/blob/a4a4f9272ad64b1564035874b605ceb687b63ed8/examples/baselines/ppo/ppo.py",
+    "raw_url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/a4a4f9272ad64b1564035874b605ceb687b63ed8/examples/baselines/ppo/ppo.py",
+    "sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/ppo_fast.py",
+    "url": "https://github.com/mani-skill/ManiSkill/blob/a4a4f9272ad64b1564035874b605ceb687b63ed8/examples/baselines/ppo/ppo_fast.py",
+    "raw_url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/a4a4f9272ad64b1564035874b605ceb687b63ed8/examples/baselines/ppo/ppo_fast.py",
+    "sha256": "ffe4f019513de92d2d2e6638126422865bf24e06390f77df68e71a1d2e237f77",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/baselines.sh",
+    "url": "https://github.com/mani-skill/ManiSkill/blob/a4a4f9272ad64b1564035874b605ceb687b63ed8/examples/baselines/ppo/baselines.sh",
+    "raw_url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/a4a4f9272ad64b1564035874b605ceb687b63ed8/examples/baselines/ppo/baselines.sh",
+    "sha256": "74924954ba90ba7e1698e6f7ab5404b8a99fced81594629d3c08abc1d8121ff4",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/README.md",
+    "url": "https://github.com/mani-skill/ManiSkill/blob/a4a4f9272ad64b1564035874b605ceb687b63ed8/examples/baselines/ppo/README.md",
+    "raw_url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/a4a4f9272ad64b1564035874b605ceb687b63ed8/examples/baselines/ppo/README.md",
+    "sha256": "5554ddc43a52c325ccae8d4e706c18445559a8076085f482880b781e00addc6e",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/rl_setup.md",
+    "url": "https://github.com/mani-skill/ManiSkill/blob/a4a4f9272ad64b1564035874b605ceb687b63ed8/docs/source/user_guide/reinforcement_learning/setup.md",
+    "raw_url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/a4a4f9272ad64b1564035874b605ceb687b63ed8/docs/source/user_guide/reinforcement_learning/setup.md",
+    "sha256": "55c8f8dc3069343cbe05cce430353db8c8b022e5b70aabbcf5e9705ca1fe75db",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/rl_baselines.md",
+    "url": "https://github.com/mani-skill/ManiSkill/blob/a4a4f9272ad64b1564035874b605ceb687b63ed8/docs/source/user_guide/reinforcement_learning/baselines.md",
+    "raw_url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/a4a4f9272ad64b1564035874b605ceb687b63ed8/docs/source/user_guide/reinforcement_learning/baselines.md",
+    "sha256": "39a5cea92493a61b3157d98c08e3da08e11f8aa2d49fbb896f5d38173646ea96",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/push_cube.py",
+    "url": "https://github.com/mani-skill/ManiSkill/blob/a4a4f9272ad64b1564035874b605ceb687b63ed8/mani_skill/envs/tasks/tabletop/push_cube.py",
+    "raw_url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/a4a4f9272ad64b1564035874b605ceb687b63ed8/mani_skill/envs/tasks/tabletop/push_cube.py",
+    "sha256": "8ae1536c13fae2fe8f5c84be0c60ff40a6acd625e738dfafc056ec333a16e0d8",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/vector_wrapper.py",
+    "url": "https://github.com/mani-skill/ManiSkill/blob/a4a4f9272ad64b1564035874b605ceb687b63ed8/mani_skill/vector/wrappers/gymnasium.py",
+    "raw_url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/a4a4f9272ad64b1564035874b605ceb687b63ed8/mani_skill/vector/wrappers/gymnasium.py",
+    "sha256": "66784e43ea5def67c265a5b716716f3e19d723c05c39640046bce7ec073decca",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/course_run_baseline.py",
+    "local_source": "outputs/ppo-baseline-20261031/scripts/run_baseline.py",
+    "sha256": "a0ce0480d35dc3b81004af21ea0a178d80f7cb984f0a4d1805659a6e07007bdd",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/course_run_ppo_logged.py",
+    "local_source": "outputs/ppo-baseline-20261031/scripts/run_ppo_logged.py",
+    "sha256": "e68559e64beca631098fc60d23b39f1aea61c0409160890edcdacec291f95f6a",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/course_B_protocol.json",
+    "local_source": "work/grasp_analysis_20261207/code_package/maniskill-friction-study/config/B_protocol.portable.json",
+    "sha256": "b33b05bec01a9633366e4b50806d50d7b438c47bcbe8ec41a481a0c26eaf61e4",
+    "retrieved": "2026-12-07"
+  },
+  {
+    "file": "sources/wandb_report_entry.html",
+    "url": "https://links-cdn.wandb.ai/wandb-public-images/links/stonet2000/k6lz966q.html",
+    "resolved_report_url": "https://wandb.ai/stonet2000/ManiSkill/reports/PPO-Results--VmlldzoxMDQzNDMzOA",
+    "sha256": "9e8a0e96d6b6663e07884b37aec73d164e40ba28c5edb671fc5d5b73fbbf36ec",
+    "retrieved": "2026-12-07",
+    "limitation": "Entry confirms official report exists. It contains metadata and a redirect, not numerical results; report tool access failed. No matched numerical result verified.",
+    "public_export_status": "reference_only_not_bundled; original response hash retained"
+  }
+]

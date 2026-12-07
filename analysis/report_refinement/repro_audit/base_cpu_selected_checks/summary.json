@@ -1,0 +1,501 @@
+{
+  "bank": 40000,
+  "bank_sha256": "abaddd8956e86a0079900db0fdee9c9ace227c29acdc21ccd9669084cdb74e72",
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "cells": 45,
+  "episodes": 4500,
+  "control_steps": 225000,
+  "arms": {
+    "B": {
+      "success_once": {
+        "mean": 0.978,
+        "sample_sd": 0.03143246729100345,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      },
+      "success_at_end": {
+        "mean": 0.8173333333333334,
+        "sample_sd": 0.10186919717624823,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      },
+      "return": {
+        "mean": 36.541791471481325,
+        "sample_sd": 1.7953455297071144,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      },
+      "steps_to_first_success_conditional": {
+        "mean": 13.295203101395071,
+        "sample_sd": 0.3236856015603605,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      }
+    },
+    "M": {
+      "success_once": {
+        "mean": 0.974,
+        "sample_sd": 0.027495454169735065,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      },
+      "success_at_end": {
+        "mean": 0.7246666666666667,
+        "sample_sd": 0.09960589005341666,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      },
+      "return": {
+        "mean": 35.19015458297729,
+        "sample_sd": 1.7085151213303857,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      },
+      "steps_to_first_success_conditional": {
+        "mean": 13.436684122882811,
+        "sample_sd": 0.8076341173933673,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      }
+    },
+    "A": {
+      "success_once": {
+        "mean": 0.9846666666666667,
+        "sample_sd": 0.018583146486355156,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      },
+      "success_at_end": {
+        "mean": 0.524,
+        "sample_sd": 0.18285513391753594,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      },
+      "return": {
+        "mean": 29.502998414993286,
+        "sample_sd": 3.264381350370156,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      },
+      "steps_to_first_success_conditional": {
+        "mean": 13.120050339674455,
+        "sample_sd": 0.8745057210996747,
+        "n_training_seeds": 3,
+        "n_defined": 3
+      }
+    }
+  },
+  "contrasts": {
+    "M_minus_B": {
+      "success_once": {
+        "mean": -0.0040000000000000036,
+        "sample_sd": 0.04779121258139413,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": -0.05600000000000005,
+          "1": 0.006000000000000005,
+          "2": 0.038000000000000034
+        }
+      },
+      "success_at_end": {
+        "mean": -0.09266666666666672,
+        "sample_sd": 0.20001333288891854,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": 0.10599999999999998,
+          "1": -0.09000000000000008,
+          "2": -0.29400000000000004
+        }
+      },
+      "return": {
+        "mean": -1.3516368885040322,
+        "sample_sd": 2.2716477417909493,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": 1.2362631645202597,
+          "1": -2.2748262786865254,
+          "2": -3.016347551345831
+        }
+      },
+      "steps_to_first_success_conditional": {
+        "mean": 0.1414810214877408,
+        "sample_sd": 0.8377378570560972,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": 0.8157513997760368,
+          "1": 0.4050323644609364,
+          "2": -0.7963406997737508
+        }
+      }
+    },
+    "A_minus_M": {
+      "success_once": {
+        "mean": 0.010666666666666677,
+        "sample_sd": 0.0450037035513005,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": 0.05600000000000005,
+          "1": -0.03400000000000003,
+          "2": 0.010000000000000009
+        }
+      },
+      "success_at_end": {
+        "mean": -0.20066666666666666,
+        "sample_sd": 0.08336266150581648,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": -0.10999999999999999,
+          "1": -0.21799999999999997,
+          "2": -0.274
+        }
+      },
+      "return": {
+        "mean": -5.687156167984007,
+        "sample_sd": 2.757410106078738,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": -3.528159357070919,
+          "1": -4.739992275238038,
+          "2": -8.793316871643064
+        }
+      },
+      "steps_to_first_success_conditional": {
+        "mean": -0.31663378320835633,
+        "sample_sd": 1.2133862543481646,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": -1.6077513997760366,
+          "1": 0.8001655978008309,
+          "2": -0.1423155476498632
+        }
+      }
+    },
+    "A_minus_B": {
+      "success_once": {
+        "mean": 0.006666666666666672,
+        "sample_sd": 0.03843609414773223,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": 0.0,
+          "1": -0.028000000000000025,
+          "2": 0.04800000000000004
+        }
+      },
+      "success_at_end": {
+        "mean": -0.2933333333333334,
+        "sample_sd": 0.282285907075315,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": -0.0040000000000000036,
+          "1": -0.30800000000000005,
+          "2": -0.5680000000000001
+        }
+      },
+      "return": {
+        "mean": -7.038793056488039,
+        "sample_sd": 4.7589294074050645,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": -2.2918961925506594,
+          "1": -7.014818553924563,
+          "2": -11.809664422988895
+        }
+      },
+      "steps_to_first_success_conditional": {
+        "mean": -0.17515276172061553,
+        "sample_sd": 1.197665689842583,
+        "n_training_seeds": 3,
+        "n_defined": 3,
+        "per_seed": {
+          "0": -0.7919999999999998,
+          "1": 1.2051979622617672,
+          "2": -0.938656247423614
+        }
+      }
+    }
+  },
+  "terminal_counts": {
+    "B": {
+      "episodes": 1500,
+      "once": 1467,
+      "end": 1226,
+      "once_not_end": 241,
+      "once_not_end_outside_xy": 233,
+      "xy_only": 225,
+      "height_only": 8,
+      "both": 8
+    },
+    "M": {
+      "episodes": 1500,
+      "once": 1461,
+      "end": 1087,
+      "once_not_end": 374,
+      "once_not_end_outside_xy": 349,
+      "xy_only": 316,
+      "height_only": 25,
+      "both": 33
+    },
+    "A": {
+      "episodes": 1500,
+      "once": 1477,
+      "end": 786,
+      "once_not_end": 691,
+      "once_not_end_outside_xy": 660,
+      "xy_only": 530,
+      "height_only": 31,
+      "both": 130
+    }
+  },
+  "development": {
+    "bank": 20000,
+    "arms": {
+      "B": {
+        "success_once": {
+          "mean": 0.9866666666666667,
+          "sample_sd": 0.010066445913694343,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        },
+        "success_at_end": {
+          "mean": 0.8106666666666666,
+          "sample_sd": 0.1240053762275384,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        },
+        "return": {
+          "mean": 36.85574862734477,
+          "sample_sd": 2.419961440147138,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        },
+        "steps_to_first_success_conditional": {
+          "mean": 12.921488738815322,
+          "sample_sd": 0.3000362325814735,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        }
+      },
+      "M": {
+        "success_once": {
+          "mean": 0.9846666666666667,
+          "sample_sd": 0.011015141094572214,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        },
+        "success_at_end": {
+          "mean": 0.7106666666666667,
+          "sample_sd": 0.11027843548642376,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        },
+        "return": {
+          "mean": 35.38733515199026,
+          "sample_sd": 2.3407547217076297,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        },
+        "steps_to_first_success_conditional": {
+          "mean": 12.886905792620079,
+          "sample_sd": 0.5945832525143759,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        }
+      },
+      "A": {
+        "success_once": {
+          "mean": 0.9913333333333333,
+          "sample_sd": 0.007571877794400371,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        },
+        "success_at_end": {
+          "mean": 0.486,
+          "sample_sd": 0.14855302083767938,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        },
+        "return": {
+          "mean": 28.849558779716492,
+          "sample_sd": 2.5354056220522896,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        },
+        "steps_to_first_success_conditional": {
+          "mean": 12.938926058395866,
+          "sample_sd": 1.0035704504343546,
+          "n_training_seeds": 3,
+          "n_defined": 3
+        }
+      }
+    },
+    "contrasts": {
+      "M_minus_B": {
+        "success_once": {
+          "mean": -0.0020000000000000018,
+          "sample_sd": 0.003464101615137758,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": -0.0040000000000000036,
+            "1": -0.0040000000000000036,
+            "2": 0.0020000000000000018
+          }
+        },
+        "success_at_end": {
+          "mean": -0.10000000000000002,
+          "sample_sd": 0.22687441459979574,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": 0.15200000000000002,
+            "1": -0.16400000000000003,
+            "2": -0.28800000000000003
+          }
+        },
+        "return": {
+          "mean": -1.468413475354512,
+          "sample_sd": 3.4118143197388764,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": 2.4692317638397228,
+            "1": -3.5453537626266467,
+            "2": -3.3291184272766117
+          }
+        },
+        "steps_to_first_success_conditional": {
+          "mean": -0.03458294619524397,
+          "sample_sd": 0.48528352388313134,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": 0.3627298256072198,
+            "1": 0.10896969696969627,
+            "2": -0.575448361162648
+          }
+        }
+      },
+      "A_minus_M": {
+        "success_once": {
+          "mean": 0.006666666666666672,
+          "sample_sd": 0.018583146486355156,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": 0.028000000000000025,
+            "1": -0.006000000000000005,
+            "2": -0.0020000000000000018
+          }
+        },
+        "success_at_end": {
+          "mean": -0.22466666666666665,
+          "sample_sd": 0.0456216322958017,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": -0.18399999999999994,
+            "1": -0.21600000000000003,
+            "2": -0.274
+          }
+        },
+        "return": {
+          "mean": -6.537776372273762,
+          "sample_sd": 1.8147392305726986,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": -5.459924509048463,
+            "1": -5.520439152717593,
+            "2": -8.632965455055231
+          }
+        },
+        "steps_to_first_success_conditional": {
+          "mean": 0.05202026577578837,
+          "sample_sd": 1.287196448672341,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": -1.1750204081632667,
+            "1": 1.3919379360616482,
+            "2": -0.06085673057101637
+          }
+        }
+      },
+      "A_minus_B": {
+        "success_once": {
+          "mean": 0.0046666666666666705,
+          "sample_sd": 0.017473789896108226,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": 0.02400000000000002,
+            "1": -0.010000000000000009,
+            "2": 0.0
+          }
+        },
+        "success_at_end": {
+          "mean": -0.32466666666666666,
+          "sample_sd": 0.2692978524484244,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": -0.03199999999999992,
+            "1": -0.38000000000000006,
+            "2": -0.562
+          }
+        },
+        "return": {
+          "mean": -8.006189847628274,
+          "sample_sd": 4.5785951698799,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": -2.99069274520874,
+            "1": -9.06579291534424,
+            "2": -11.962083882331843
+          }
+        },
+        "steps_to_first_success_conditional": {
+          "mean": 0.017437319580544397,
+          "sample_sd": 1.2877328338643694,
+          "n_training_seeds": 3,
+          "n_defined": 3,
+          "per_seed": {
+            "0": -0.8122905825560469,
+            "1": 1.5009076330313444,
+            "2": -0.6363050917336643
+          }
+        }
+      }
+    },
+    "source": "final_friction_per_seed_B_M_A.csv",
+    "sha256": "9be0d2694995395bc08120960e863975217f813c4a367add4f4c1feb9806c5dd"
+  },
+  "primary": "M_minus_B, all five k equally weighted within each training seed, success_once",
+  "ablation": "A_minus_M, same estimator",
+  "secondary_comparison": "A_minus_B",
+  "aggregation": "Average each seed across five condition means, then report mean and sample SD (n=3). Probabilities are fractions. Conditional first-success means require a defined value for every included k. Counts are descriptive.",
+  "exploratory_post_arrival": {
+    "window": 20,
+    "first_success_cutoff": 30,
+    "cohort_included": 1392,
+    "cohort_total": 1500,
+    "matched_on": "training_seed, friction k, scene index; all three arms first succeed by step 30"
+  },
+  "protocol_sha256": "c3c22133538bdca7921279122edeb0009de9eb430a9be4dace73018acf40e4b3"
+}

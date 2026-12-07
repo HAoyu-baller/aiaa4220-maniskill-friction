@@ -1,0 +1,14 @@
+{
+  "status": "all quantitative CSV byte hashes unchanged",
+  "files": {
+    "elevation_summary.csv": "f680f2e6cc0bc4ad2a6e037cf322cccea057fb2d692b26a21a9016ec8f603838",
+    "elevation_conditional_success.csv": "c5c8fb3838b1f7da3720fa4c2f2a50e1463fa7ddafe92764390e285ecf6d0c30",
+    "geometry_checks.csv": "e8ee4e6518acd037c740c7a8fc60ed9e7f3ad6dda5bf058d1d93c47618b316ea",
+    "elevation_per_cell.csv": "7d099e7f459f2dada9fd3c12cdb00989f653e5ca9bdfbb268ccc0f0dd4b0b958",
+    "elevation_per_seed.csv": "35a5ae9aa952fb1e8048fce688b0e4cb155d2f53665f9ba3d1046a4c4968d53e",
+    "elevation_method_counts.csv": "2d619d1009e3229b2a40f45734d0427595f8080e659a274a966b73395ce4456a",
+    "case_geometry_timeseries.csv": "547d6deb9852b044ba0e9295dc03eb421f2478a7b66a83f45eef7f78e6fa99c4",
+    "timecourse_per_cell.csv": "7dc40a183b2a3e88053bae3c799fff8876430cf08fa72b51efb8c406a943c848",
+    "elevation_per_episode.csv": "e3b1cead92efe381d52189231b0bd8eed25137cee0cae5c6532e7a56f76e925f"
+  }
+}

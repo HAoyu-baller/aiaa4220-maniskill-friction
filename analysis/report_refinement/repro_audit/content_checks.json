@@ -1,0 +1,16 @@
+{
+  "full_original_trajectory_hash_matches": 45,
+  "full_vs_compact_arrays_equal": 45,
+  "schemas": {
+    "{\"actions\": [50, 100, 8], \"cube_pose\": [51, 100, 7], \"cube_velocity\": [51, 100, 3], \"goal_position\": [51, 100, 3], \"obs\": [51, 100, 35], \"rewards\": [50, 100], \"success\": [50, 100], \"time_seconds\": [51]}": 45
+  },
+  "checkpoint_protocol_hash_matches": 9,
+  "pinned_upstream_commit": "a4a4f9272ad64b1564035874b605ceb687b63ed8",
+  "official_ppo_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+  "official_ppo_source_hash_match": true,
+  "dry_run_command_cases_passed": 63,
+  "unmanifested_files_generated_during_audit": [
+    "analysis/__pycache__/heldout_figures.cpython-312.pyc"
+  ],
+  "unmanifested_archive_files": []
+}

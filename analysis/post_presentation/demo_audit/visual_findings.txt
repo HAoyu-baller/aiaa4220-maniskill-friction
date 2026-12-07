@@ -1,0 +1,65 @@
+Visual audit of the presentation demo, 7 December 2026
+
+Provenance
+The video embedded as ppt/media/media1.mp4 in pre/Friction Randomisation.pptx is
+byte-identical to pre/BMA_Heldout_Demo.mp4 and to
+work/template_presentation_20261130/media/heldout_BMA_demo_wide.mp4.
+SHA256: 3b72765a18eb4f2c4945508097bdd60559f77ad3425298c43d704b8f582ca60b.
+It is the held-out-bank-40000 demo, with k=1 in both selected cases: training
+seed 1, scene 5; and training seed 2, scene 35. These are previously evaluated
+50-step episodes, chosen retrospectively for their outcomes, not random samples
+of typical behaviour. The replay restores stored states and does not run the
+policies or integrate new physical trajectories. Original manifest records
+zero new training steps, zero new evaluation episodes, and pose/state checks.
+
+Presentation timestamps
+05.0–15.2 s: seed 1, scene 5 replay, at 0.25x; 15.2–17.2 s holds final state.
+19.2–29.4 s: seed 2, scene 35 replay, at 0.25x; 29.4–31.4 s holds final state.
+The native control frequency is 20 Hz; each stored step is shown for 0.2 video
+seconds. Thus video time = 5.0 + 0.2*step for case 1, and 19.2 + 0.2*step for case 2.
+
+What the images show
+In both A sequences, the cube stays adjacent to and visually between the finger
+surfaces while the hand changes position and orientation. This is qualitatively
+different from the B/M endings in these same scenes, where the cube is left
+on the table and the hand has moved relative to it. The A case-1 final frame
+is particularly useful: the whole cube remains visible beneath the fingers,
+away from the target, apparently suspended above the table. The case-2 cube
+moves toward the bottom camera boundary; its late frames are partly clipped
+by the ORIGINAL camera. Use earlier frames for visual comparison, and the
+recorded pose for its exact terminal height.
+
+Checked examples (cube-centre z and horizontal goal distance)
+Case 1 A, step 10 / video 7.0 s: z=2.0001 cm, distance=19.6643 cm.
+Case 1 A, step 30 / video 11.0 s: z=2.5953 cm, distance=8.3676 cm; no success.
+Case 1 A, step 50 / video 15.0 s: z=5.5065 cm, distance=25.9801 cm; no success.
+Case 1 B/M at step 50: z approximately 2.0000 cm and distances 4.0127/3.9574 cm.
+Case 2 A, step 10 / video 21.2 s: z=2.2126 cm, distance=9.8840 cm; success.
+Case 2 A, step 20 / video 23.2 s: z=2.9095 cm, distance=5.1713 cm; no success.
+Case 2 A, step 30 / video 25.2 s: z=3.1276 cm, distance=16.6766 cm; no success.
+Case 2 A, step 50: z=7.7843 cm, distance=34.1214 cm; no success.
+The task requires BOTH distance <10 cm AND centre z <2.5 cm. In case 2,
+distance is actually smaller at step 20 than at the first success, yet the
+height condition has become false. This links the qualitative behaviour to a
+specific task metric without claiming that the behaviour alone explains all
+aggregate failures.
+
+Interpretation boundaries
+These images support 'grasp-like carrying' / 'apparent pinching and lifting' as
+a descriptive behaviour. They do not establish a reliable general grasping
+skill, the learned intent, force closure, bilateral contact-force thresholds,
+or that narrow friction training caused this strategy. A centre above 2.5 cm
+can arise from tilting even without leaving the table, so an aggregate
+height-threshold count must not be named a grasp rate. The full pose is needed
+to distinguish rotation-induced height from table clearance; stable relative
+cube/gripper motion and opening strengthen the interpretation independently.
+There are two outcome-selected examples, so they cannot establish prevalence.
+
+Assets
+case1_A_sequence.png: three A frames, steps 10/30/50; useful for a report inset.
+case1_BMA_final_comparison.png: all methods, case 1, final state.
+case2_A_sequence.png: A steps 10/20/30, including height-condition loss.
+demo_evidence.json: original-frame paths/hashes and independently read metrics.
+build_demo_evidence.py: deterministic composition of the existing RGB frames.
+The panels retain native 512px frame width and remove only the top 140px
+empty camera background; no scene content was generated or retouched.

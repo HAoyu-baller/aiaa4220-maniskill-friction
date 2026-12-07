@@ -1,0 +1,30 @@
+{
+  "purpose": "Physics engineering probe only; no policy training, no final-test selection",
+  "trials": 210,
+  "matched_scenarios": 30,
+  "horizon_control_steps": 50,
+  "friction_scales": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5
+  ],
+  "nominal_replicates_total": 3,
+  "sampling_hz": 20,
+  "time_resolution_seconds": 0.05,
+  "stop_definition": "xy speed<0.01m/s for a sampled interval spanning>=0.1s",
+  "max_nominal_repeat_displacement_range_m": 5.970945679667494e-06,
+  "median_nominal_repeat_displacement_range_m": 7.636709080660609e-07,
+  "monotonic_displacement_scenarios": 30,
+  "max_cube_robot_contact_force": 0.0,
+  "robot_pose_for_probe": [
+    -2.0,
+    0,
+    0
+  ],
+  "table_edge_note": "Initial cube positions are in[-.08,.08]^2 and velocities point toward center",
+  "effective_contact_mu_claim": false,
+  "elapsed_seconds": 4.9826882453635335,
+  "status": "completed"
+}

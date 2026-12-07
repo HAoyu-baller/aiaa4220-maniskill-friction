@@ -1,0 +1,14 @@
+[
+  {
+    "original_path": "analysis/post_presentation/mechanism_audit/sources/panda_v2.urdf",
+    "sha256": "524c6986dbbabe244e05801f262862205e880834d01459b06ee273016d0579ba",
+    "reason": "Reference snapshot omitted from public distribution; upstream URL retained.",
+    "url": "https://github.com/mani-skill/ManiSkill/blob/a4a4f9272ad64b1564035874b605ceb687b63ed8/mani_skill/assets/robots/panda/panda_v2.urdf"
+  },
+  {
+    "original_path": "analysis/report_refinement/baseline_audit/sources/wandb_report_entry.html",
+    "sha256": "9e8a0e96d6b6663e07884b37aec73d164e40ba28c5edb671fc5d5b73fbbf36ec",
+    "reason": "Reference snapshot omitted from public distribution; upstream URL retained.",
+    "url": "https://api.wandb.ai/links/stonet2000/k6lz966q"
+  }
+]

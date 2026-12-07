@@ -1,0 +1,17 @@
+封存场景共同评估的统计与图表说明
+
+每个条件由100个共同初态构成。每个模型完成50控制步，计算曾经成功率、第50步成功率、官方normalized_dense总回报和成功回合的首次成功步。每格的回报采用模拟器正式episode记录，逐回合与奖励轨迹的和核对。首次成功步按完成第一步起编号为1。
+
+主方法比较是M−B，范围消融是A−M，A−B为次要比较。每个训练seed内先对相同五档k等权平均，再求配对差。汇总显示3个训练seed差值的算术平均与样本标准差（ddof=1）。统计表把成功率与率差保存为0到1的比例，变化图使用百分点。条件首次成功步与每格成功数配合解释。若某个条件无成功回合，条件首次成功步为缺失，涉及该格的完整等权平均同样不作填补。
+
+开发库20000的对照来自冻结的阶段4逐seed、逐k表。B/M/A在两库中使用相同的训练模型；不同库使用不同的初态集合。跨库差值为描述性比较，40000库用于正式共同最终评估。
+
+terminal_diagnosis.csv对应固定第50步。曾经成功、末步失败的回合依照XY距离达到或超过0.1米、方块中心高度达到或超过0.025米，划分为仅XY、仅高度、两者均超阈值。once_not_end_outside_xy包括仅XY及两者均超阈值。它描述几何状态，不能仅凭该统计区分接触后继续推动、撤离时机或其他成因。
+
+post_success_distance图属于探索性分析。以训练seed、k和场景索引为匹配单位，保留三组模型都在第30步或以前首次达到官方成功条件的场景组合。每个方法均以自身首次成功时间对齐，观察同一批组合在随后的20步；每个滞后步的样本数相同。每个训练seed先计算各k的合格场景均值，再对5档k等权平均；曲线与阴影为3个seed的均值与样本SD。post_success_cohort.csv给出15个组合格的入选数和场景索引，图上给出总入选数，相对于全部1,500个匹配组合。被排除的回合仍保留在全部主要比较和终局描述中。曲线描述早期成功子集，不能将其末点等同全部回合的第50步结果。条件发生在动作执行以后，组间曲线差异不能识别单一因果机制。
+
+图表使用NumPy、Matplotlib，导出检查使用Pillow及Poppler的pdfinfo、pdffonts。点型与线型区分方法，全部曲线使用未平滑数值。300 DPI PNG与内嵌字体PDF提供相同的科学图。底层表格可供复绘，sources.csv记录45个单元的原始文本与轨迹SHA256。
+可视化程序参考 Scientific Agent Skills。Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. https://doi.org/10.48550/arXiv.2609.00065
+
+复现命令（从包含outputs及work的工作根目录运行，或将两个输入目录改为实际归档位置）
+python3 work/heldout_analysis/summarize_heldout.py --run outputs/heldout-final-20261109 --dev-csv outputs/friction-ablation-20261102/analysis/final_friction_per_seed_B_M_A.csv --output-dir heldout_analysis_reproduced

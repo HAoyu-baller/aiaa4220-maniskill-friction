@@ -1,0 +1,10 @@
+method,seed,sustained_and_late_failures,onset_after_final_loss,onset_at_final_loss,onset_before_final_loss
+B,0,13,3,0,10
+B,1,17,9,4,4
+B,2,0,0,0,0
+M,0,30,0,3,27
+M,1,40,26,3,11
+M,2,12,8,1,3
+A,0,9,5,3,1
+A,1,65,63,2,0
+A,2,64,60,3,1

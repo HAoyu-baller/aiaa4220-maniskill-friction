@@ -1,0 +1,25 @@
+{
+  "exploratory": true,
+  "new_training": false,
+  "new_evaluation_episodes": 0,
+  "replication": "3 trained seeds per method; 5 equally weighted friction conditions; 100 shared scenes/cell",
+  "frame_source": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/s1_scene005_A_step50.png",
+  "image_processing": "Source frame cropped to (0,144,512,512) to remove top letterboxing; no contrast enhancement or scene editing.",
+  "sources": [
+    "kinematic_audit/presentation_case_timeseries.csv",
+    "trajectory_audit/elevation_per_seed.csv",
+    "mechanism_audit/reward_decomposition_seeds.csv"
+  ],
+  "figures": [
+    "figure_manifest.json",
+    "sustained_elevation_seeds.png",
+    "sustained_elevation_seeds.pdf",
+    "case_kinematics.pdf",
+    "figure4_grasp_like_case.png",
+    "reward_decomposition.png",
+    "case_kinematics.png",
+    "figure4_grasp_like_case.pdf",
+    "reward_decomposition.pdf"
+  ],
+  "dpi": 400
+}

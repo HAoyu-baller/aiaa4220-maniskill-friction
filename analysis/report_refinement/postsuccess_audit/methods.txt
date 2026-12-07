@@ -1,0 +1,124 @@
+OFFLINE POST-SUCCESS DYNAMICS AND ELEVATION ASSOCIATION
+
+Purpose and scope
+This exploratory analysis responds to presentation feedback using only the
+existing 45 trajectory.npz recordings. It does not run ManiSkill, load a policy,
+train, evaluate new scenes, change checkpoints or replace the primary result.
+B is nominal-friction training; M is wide randomisation; A is narrow-range
+randomisation (an ablation, not a policy supplied with friction observations).
+
+Reproduction
+Requires Python 3, numpy and pandas. Matplotlib is needed only for --figure.
+From any working directory, use explicit input/output paths:
+python analyze_postsuccess.py --cells /path/to/heldout-final/cells \
+  --out /path/to/reproduced --figure \
+  --reference-analysis /path/to/heldout-final/analysis
+The reference-analysis flag is optional; it validates the existing cohort IDs
+and published distance/success curves rather than changing selection.
+python verify_against_existing.py --new /path/to/reproduced \
+  --reference-elevation /path/to/trajectory_audit/elevation_per_episode.csv
+
+Current inputs
+3 methods x 3 independently trained seeds x 5 friction multipliers x 100 shared
+held-out scenes = 4,500 method trajectories. This is nine trained policies, not
+4,500 independent policies. File hashes are relative to the supplied cells
+directory. Original arrays and metadata are not modified. All 50 steps remain
+in each recorded episode: success is not a boundary that resets the recording.
+
+Alignment and estimator
+The prior matched cohort is reproduced exactly: 1,392 of 1,500 seed/k/scene
+combinations where every method first succeeds by state 30. Align each method
+at its own first success, then examine states at lags 0..20. At 20 Hz this is
+one second after success. The endpoint is not necessarily the final step 50.
+For each seed/k cell, average over the same eligible scenes. Within each seed,
+average five cell means equally, even though eligible scene counts differ.
+The plotted centre and band are the mean and sample SD (ddof=1) of the three
+seed values. Bands are descriptive SD, not confidence intervals. All seed
+values are provided. Post-treatment selection and only three seeds constrain
+generalization. Excluded scenes remain in all original main comparisons.
+
+State, command and reward indexing
+trajectory state[t] is produced by actions[t-1]. Its saved reward and success
+are rewards[t-1], success[t-1]. At first-success state f, reward[f-1]=1.
+Incoming action columns at lag L use actions[f+L-1]. Thus incoming lag 0 is
+the success-producing command, not a post-success command. Outgoing columns
+use actions[f+L] at L=0..19 only. At L=20 they are missing for ALL scenes to
+avoid changing the denominator when f=30 reaches final state 50. The figure
+uses outgoing commands (0..0.95 s) and states/rewards (0..1.0 s). Interval
+summaries of the next 20 commands use actions[f:f+20]; next-20 state/reward
+summaries use states[f+1:f+21], rewards[f:f+20]. No episodes are concatenated.
+
+Physical variables and source mapping
+Cube displacement is the Euclidean world-coordinate difference from its own
+first-success position, not path length or distance beyond the goal. Radial
+change is signed change in horizontal goal distance. Speed uses the archived
+linear velocity, not a finite-difference estimate. TCP path sums successive
+recorded TCP position differences. Obsevation slices are verified: obs[7:9]
+are the finger coordinates, obs[18:21] the TCP position, obs[25:28] goal, and
+obs[28:35] cube pose. Sum of finger coordinates is a descriptor, not an
+independently calibrated gap or measured contact force.
+
+For seven arm joints, each normalized action is clipped to [-1,1] then scaled
+to [-0.1,0.1] rad. The norm is the Euclidean norm of that seven-dimensional
+delta-position target, not joint velocity, torque or realised robot motion.
+The eighth action is an absolute mimic-gripper target, 15+25*clip(a,-1,1) mm
+per finger. Its configured range is [-10,40] mm whereas physical finger joint
+limits are [0,40] mm. A negative target is an attempted closing command, not
+a negative measured finger position. Direction/sign alone does not certify a
+grasp. Both controller mappings and the observation slices are verified in
+the pinned ManiSkill source archived in mechanism_audit/sources (panda.py,
+pd_joint_pos.py, base_controller.py, base_agent.py, gym_utils.py, common.py).
+
+Elevation association and denominator choices
+For each post-step cube pose (states 1..50), normalize its wxyz quaternion,
+form rotation R and calculate b=z-0.02*sum(abs(R[2,:])). This is the lowest
+cube-vertex height above the z=0 tabletop plane for a 40 mm cube. The event
+is b>0.002 m at five consecutive sampled states. These samples span 0.20 s
+between first and fifth; no uninterrupted-time or finger-contact assertion
+follows. Negative plane distance for a fallen object is not penetration.
+Late failure means success at least once but not at step 50.
+
+elevation_latefailure_2x2.csv contains all four counts per scope and subgroup;
+elevation_latefailure_risks.csv contains each numerator and denominator. The
+all_episodes scope includes never-successful episodes in the not-late-failure
+category. The ever_successful scope removes them. Both are shown so the label
+"late failure" cannot be confused with all failure or with conditional risk.
+Pooled and per-seed risk fractions use their displayed raw denominators;
+conditioning changes subgroup sizes across friction levels. They are not the
+same estimator as the equally weighted seed/k summaries above. Per-cell raw
+counts permit alternative descriptive views without imputing empty groups.
+The seed-summary risk table describes three within-seed pooled fractions,
+not an inferential estimate or the original primary comparison.
+
+Temporal association caveat
+The exposure covers the WHOLE episode and may follow the loss of success.
+Its onset is the first sample of the first run that eventually reaches five
+consecutive above-threshold samples, not necessarily the first transient
+above-threshold sample. The final-failure run begins at the state immediately
+after the LAST success in an eventually failed episode. This distinguishes
+post-failure lifting from lifting that precedes that final loss, but cannot
+identify a causal mechanism. The event threshold is post hoc. No p-values,
+policy-independent episode confidence intervals, or causal risk ratios are
+reported. Training's reset-at-success behaviour is shared by all methods and
+cannot, alone, identify the reason their behaviours differ.
+
+Verification
+All shapes and 20 Hz timestamps; exact success reconstruction from official
+XY<0.1 m and centre-z<0.025 m; shared initial observations/cube/goal states;
+cohort IDs identical to the existing publication; original distance curves
+reproduced within 7.95e-10 m; first-success reward exactly one; all 4,500 new
+elevation and outcome labels match the separately implemented earlier audit.
+
+Output map
+matched_cohort.csv: IDs of the 1,392 retained shared combinations.
+aligned_per_cell/per_seed/summary.csv: lag 0..20 metrics and seed uncertainty.
+endpoint_per_episode/per_cell/per_seed/summary.csv: aligned interval summaries.
+elevation_latefailure_per_episode.csv: full 4,500 labels and timing descriptors.
+elevation_latefailure_2x2.csv: complete 2x2 raw counts per cell, seed and method.
+elevation_latefailure_risks.csv: explicit outcome denominators for both scopes.
+elevation_latefailure_timing_per_seed.csv: onset timing including zero cells.
+post_success_dynamics.png/.pdf: unsmoothed six-panel figure, 400 DPI PNG and
+embedded-font vector PDF. Axes d/e have 20 rather than 21 outgoing samples.
+source_hashes.csv, verification.json, independent_elevation_crosscheck.json:
+raw-input provenance and checks. findings.txt provides interpretation and
+ready-to-use report wording; none of these documents changes the raw record.

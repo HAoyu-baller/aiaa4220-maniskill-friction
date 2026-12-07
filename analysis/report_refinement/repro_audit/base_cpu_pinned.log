@@ -1,0 +1,6 @@
+{"status": "completed", "episodes": 4500, "output": "<WORKSPACE>/work/report_refinement_20261207/repro_audit/base_cpu_pinned", "primary": {"mean": -0.0040000000000000036, "sample_sd": 0.04779121258139413, "n_training_seeds": 3, "n_defined": 3, "per_seed": {"0": -0.05600000000000005, "1": 0.006000000000000005, "2": 0.038000000000000034}}}
+arm  success_once  success_at_end  nominal_development_AUC
+B        97.80%          81.73%                   85.50%
+M        97.40%          72.47%                   89.12%
+A        98.47%          52.40%                   87.18%
+Verified 9,900 development episodes and 4,500 complete final episodes; see <WORKSPACE>/work/report_refinement_20261207/repro_audit/base_cpu_pinned

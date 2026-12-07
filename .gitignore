@@ -1,0 +1,12 @@
+# Local environments, reruns and credentials (archived audit logs remain tracked).
+.DS_Store
+__pycache__/
+*.py[cod]
+/.venv*/
+/generated*/
+/gpu-work/
+/runs/
+.env
+.env.*
+*.pem
+*.key

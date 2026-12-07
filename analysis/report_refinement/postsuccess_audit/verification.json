@@ -1,0 +1,14 @@
+{
+  "cells": 45,
+  "heldout_episodes": 4500,
+  "matched_combinations": 1392,
+  "matched_method_episodes": 4176,
+  "policy_seeds_per_method": 3,
+  "success_reconstruction": "exact",
+  "initial_state_matching": "allclose atol=1e-6",
+  "clearance_rule": "z - 0.02 * sum(abs(normalized-quaternion rotation row z))",
+  "state_action_alignment": "state[t] follows actions[t-1], rewards[t-1], success[t-1]",
+  "source_paths": "relative to --cells; no machine-specific path required",
+  "previous_cohort": "exactly identical IDs",
+  "previous_distance_curve_max_error_m": 7.9425030441449e-10
+}

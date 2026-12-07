@@ -1,0 +1,29 @@
+{
+  "archive": "<COURSE_FOLDER>/\u62a5\u544a\u589e\u5f3a\u7248_20261207/03_\u4ee3\u7801\u4ed3\u5e93/maniskill-friction-study.zip",
+  "archive_bytes": 81149068,
+  "archive_sha256": "bd0ba2ab0f38ab75d91c68828a1102b651f765fe7c373ea4a55244b04b5eb3cc",
+  "manifest_entries": 468,
+  "manifest_failures": [],
+  "final_checkpoints": [
+    "data/inputs/A_s0_final.pt",
+    "data/inputs/A_s1_final.pt",
+    "data/inputs/A_s2_final.pt",
+    "data/inputs/B_s0_final.pt",
+    "data/inputs/B_s1_final.pt",
+    "data/inputs/B_s2_final.pt",
+    "data/inputs/M_s0_final.pt",
+    "data/inputs/M_s1_final.pt",
+    "data/inputs/M_s2_final.pt"
+  ],
+  "initial_checkpoints": [
+    "data/inputs/init_s0/ckpt_1.pt",
+    "data/inputs/init_s1/ckpt_1.pt",
+    "data/inputs/init_s2/ckpt_1.pt"
+  ],
+  "state_banks": [
+    "data/inputs/dev_bank.pt",
+    "data/inputs/final_bank.pt",
+    "data/inputs/fresh_final_40000.pt"
+  ],
+  "full_raw_cells": 45
+}

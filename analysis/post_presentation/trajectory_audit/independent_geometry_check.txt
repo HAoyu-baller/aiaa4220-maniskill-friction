@@ -1,0 +1,1 @@
+Hamilton quaternion rotation of eight cube vertices vs analytical support-bound formula: 3600 saved poses, maximum absolute error=1.388e-17 m. No simulation.

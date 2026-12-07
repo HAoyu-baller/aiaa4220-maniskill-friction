@@ -1,0 +1,41 @@
+{
+  "scope": "AIAA4220 research briefing. No smoothing. Separated development and final data.",
+  "sources_sha256": {
+    "nominal_learning_curve_per_seed.csv": "84a09108bc41fd26982630ab9dd88f8154124496b4346d092a99ebe1a526cfbd",
+    "nominal_auc_and_runtime_per_seed.csv": "3740ecec8e45cbc739eeb3eb0b1c29655326ab6c41b986c69016992b1d5a58d1",
+    "five_k_per_seed.csv": "844fc1205b39080a29712407c0a6928651cf171dc7c4ed2d2f44d202f6fe1a6f",
+    "five_k_summary.csv": "3147fe495b206b7083cb8469f9bca2a8b9f344b64d7546ab1455292e2df0350f"
+  },
+  "fig1": "Nominal dev bank 20000. Each checkpoint uses 100 common initial states for all 50 steps. Curves show mean \u00b1 one sample SD across three training seeds (0,1,2). AUC is trapezoidal on 11 checkpoints divided by 1M steps. AUC points denote seed0 circle, seed1 triangle and seed2 square; dark tick and numeric label denote their arithmetic mean.",
+  "fig2": "Heldout bank 40000. Each seed endpoint is the equal-weight mean across k=.5,.75,1,1.25,1.5 with 100 common initial states per k. Each plot displays 3 seed values, their arithmetic mean (tick and label), and a 0\u2013100% scale. Distinct from first figure\u2019s development-learning endpoint.",
+  "auc_success_once_percent_by_seed": {
+    "B": [
+      82.85,
+      83.2,
+      90.45
+    ],
+    "M": [
+      86.55,
+      89.25,
+      91.55
+    ],
+    "A": [
+      91.2,
+      84.35,
+      86.0
+    ]
+  },
+  "reference": "Kassis, Agarwal, He, Patel & Brueckner (2026), Scientific Agent Skills, https://doi.org/10.48550/arXiv.2609.00065",
+  "files": {
+    "01_learning_auc.pdf": "7549d2859130ed488b02970d03788b93d7e51edf2a947c18ddf7e4bda895f35d",
+    "01_learning_auc.png": "9ae2e76fdc8d73cdc9e8ecb43b9ef84a9ff282168426d3ace2f9fd9b9a0ea955",
+    "02_heldout_endpoints.pdf": "a504ef29424eb8d5aab71b49af03d519f41a6029469e8abdfd28227a3395b55a",
+    "02_heldout_endpoints.png": "23e21a4bafe521dd0994536a0a5ff5fe0d7ee3d73eaa37692980ce8afaa064f0",
+    "heldout_friction_response.pdf": "072f201f0ca65dbb029b6734dab62143f99daf019f9a8ae8d3f89b57532f7d26",
+    "heldout_friction_response.png": "ea1be1ba40f3ba0c991939977f9344f655c45647b6ace205e75df868b98cc77a",
+    "heldout_paired_contrasts.pdf": "6392b475de3a55d5a40e4e259b513bd26fc3ed2614851f21c66a1deb790401f0",
+    "heldout_paired_contrasts.png": "4a862d77de408e458379b6913cd41cd09b4d99013b919530838f83828fe61ea5",
+    "post_success_distance.pdf": "633f5429ca5c304a981d5b818a811f7b3d45bb999b9576c1104392b46e7c1184",
+    "post_success_distance.png": "4bf79cad0bf35e577f3f53705b30516a12feec8abd79aed6d633a50b76260954"
+  }
+}

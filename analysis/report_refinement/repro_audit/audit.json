@@ -1,0 +1,201 @@
+{
+  "audit_date": "2026-12-07",
+  "scope": "Independent fresh ZIP extraction, complete original CPU reproduction and selected behavioural reruns. No training or simulation.",
+  "inventory": {
+    "archive": "<COURSE_FOLDER>/报告增强版_20261207/03_代码仓库/maniskill-friction-study.zip",
+    "archive_bytes": 81149068,
+    "archive_sha256": "bd0ba2ab0f38ab75d91c68828a1102b651f765fe7c373ea4a55244b04b5eb3cc",
+    "manifest_entries": 468,
+    "manifest_failures": [],
+    "final_checkpoints": [
+      "data/inputs/A_s0_final.pt",
+      "data/inputs/A_s1_final.pt",
+      "data/inputs/A_s2_final.pt",
+      "data/inputs/B_s0_final.pt",
+      "data/inputs/B_s1_final.pt",
+      "data/inputs/B_s2_final.pt",
+      "data/inputs/M_s0_final.pt",
+      "data/inputs/M_s1_final.pt",
+      "data/inputs/M_s2_final.pt"
+    ],
+    "initial_checkpoints": [
+      "data/inputs/init_s0/ckpt_1.pt",
+      "data/inputs/init_s1/ckpt_1.pt",
+      "data/inputs/init_s2/ckpt_1.pt"
+    ],
+    "state_banks": [
+      "data/inputs/dev_bank.pt",
+      "data/inputs/final_bank.pt",
+      "data/inputs/fresh_final_40000.pt"
+    ],
+    "full_raw_cells": 45
+  },
+  "content_checks": {
+    "full_original_trajectory_hash_matches": 45,
+    "full_vs_compact_arrays_equal": 45,
+    "schemas": {
+      "{\"actions\": [50, 100, 8], \"cube_pose\": [51, 100, 7], \"cube_velocity\": [51, 100, 3], \"goal_position\": [51, 100, 3], \"obs\": [51, 100, 35], \"rewards\": [50, 100], \"success\": [50, 100], \"time_seconds\": [51]}": 45
+    },
+    "checkpoint_protocol_hash_matches": 9,
+    "pinned_upstream_commit": "a4a4f9272ad64b1564035874b605ceb687b63ed8",
+    "official_ppo_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+    "official_ppo_source_hash_match": true,
+    "dry_run_command_cases_passed": 63,
+    "unmanifested_files_generated_during_audit": [
+      "analysis/__pycache__/heldout_figures.cpython-312.pyc"
+    ],
+    "unmanifested_archive_files": []
+  },
+  "executed": {
+    "clean_base_environment": {
+      "python": "Python 3.12.16",
+      "creation": "python3 -m venv .venv-base; .venv-base/bin/python -m pip install -r config/cpu-requirements.txt",
+      "dependencies": "numpy==1.26.4; matplotlib==3.10.8; Pillow==11.2.1; external Poppler on PATH",
+      "pip_freeze": "cpu-audit-pip-freeze.txt"
+    },
+    "original_cpu_reproduce": {
+      "status": "passed",
+      "command": "python reproduce.py --out <fresh-directory>",
+      "log": "base_cpu_pinned.log",
+      "output_directory": "base_cpu_pinned",
+      "development_episodes": 9900,
+      "heldout_episodes": 4500,
+      "heldout_csv_reference_comparisons": 10,
+      "figure_pairs_png_pdf": 5,
+      "success_once_B_M_A_pct": [
+        97.8,
+        97.4,
+        98.47
+      ],
+      "success_at_end_B_M_A_pct": [
+        81.73,
+        72.47,
+        52.4
+      ],
+      "nominal_auc_B_M_A_pct": [
+        85.5,
+        89.12,
+        87.18
+      ]
+    },
+    "reward_decomposition_from_fresh_extraction": {
+      "cells": 45,
+      "episodes": 4500,
+      "max_reward_abs_error": 1.0996421750952834e-07,
+      "threshold": 1e-06,
+      "source_commit": "a4a4f9272ad64b1564035874b605ceb687b63ed8"
+    },
+    "selected_case_quaternion_audit_from_fresh_extraction": [
+      {
+        "seed": 1,
+        "scene": 5,
+        "relative_rms_mm": 0.4406396007444016,
+        "t10": 0.5,
+        "t50": 2.5,
+        "cube_displacement_10_50_mm": 217.047119140625,
+        "finger_target_mean_10_50_mm": 3.5460283756256104,
+        "finger_qpos_mean_10_50_mm": [
+          19.215604782104492,
+          19.236324310302734
+        ],
+        "target_minmax_mm": [
+          -3.8239798545837402,
+          18.04961585998535
+        ],
+        "residual_to_physical_target_each_finger_mean_mm": [
+          14.534116744995117,
+          14.554841041564941
+        ],
+        "action_minmax": [
+          -0.7529591917991638,
+          0.12198467552661896
+        ]
+      },
+      {
+        "seed": 2,
+        "scene": 35,
+        "relative_rms_mm": 0.5222638788424809,
+        "t10": 0.5,
+        "t50": 2.5,
+        "cube_displacement_10_50_mm": 343.88494873046875,
+        "finger_target_mean_10_50_mm": 9.393630027770996,
+        "finger_qpos_mean_10_50_mm": [
+          19.83930778503418,
+          19.843040466308594
+        ],
+        "target_minmax_mm": [
+          4.1433610916137695,
+          13.198762893676758
+        ],
+        "residual_to_physical_target_each_finger_mean_mm": [
+          10.4456787109375,
+          10.449406623840332
+        ],
+        "action_minmax": [
+          -0.4342655539512634,
+          -0.07204946875572205
+        ]
+      }
+    ],
+    "gpu_launcher_dry_run_cases": 63
+  },
+  "previously_executed_not_repeated_entirely": {
+    "post_presentation_wrapper": {
+      "status": "passed",
+      "episodes": 4500,
+      "new_training_steps": 0,
+      "new_simulator_episodes": 0,
+      "sustained_elevation_counts_B_M_A": [
+        56,
+        127,
+        159
+      ],
+      "case_relative_RMS_mm": [
+        0.4406396007444015,
+        0.5222638788424808
+      ],
+      "success_occupancy_B_M_A_pct": [
+        64.31066666666666,
+        61.196,
+        47.63733333333334
+      ],
+      "reward_max_abs_error": 1.0996421750952834e-07
+    },
+    "reason": "The full extension pipeline already passed from the identical archived scripts. This audit independently rechecked all 45 input identities and reran reward/selected-case analyses, and spent the full end-to-end check on the previously unaudited clean base environment."
+  },
+  "not_executed": [
+    "Linux GPU dependency installation",
+    "GPU training or policy evaluation",
+    "PhysX/Vulkan initialization",
+    "download of upstream ManiSkill assets",
+    "fresh simulation or additional episodes"
+  ],
+  "findings": [
+    {
+      "severity": "none",
+      "finding": "No blocking CPU reproducibility defect found. Both CPU dependency lists cover their active imports; pandas is required only in the post-presentation environment and is present there."
+    },
+    {
+      "severity": "minor",
+      "finding": "The extension wrapper verifies reported aggregates but does not itself check the archive-wide SHA manifest before processing. Add a standard-library verify_archive.py and put its command before either CPU workflow."
+    },
+    {
+      "severity": "minor",
+      "finding": "Some standalone historical analysis scripts keep a default cells path pointing to outputs/heldout-final-20261109/cells, absent from the compact ZIP. The documented wrapper passes the correct raw/cells explicitly and works. Either document wrapper as canonical or change defaults to the packaged raw/cells."
+    },
+    {
+      "severity": "documentation",
+      "finding": "The computational ZIP contains all raw inputs for report CPU analysis and 12 replay weights; full training TensorBoard history, engineering aborts, simulator states and full replay videos are in the companion archive. Avoid claiming that the smaller ZIP contains every historical experiment record."
+    },
+    {
+      "severity": "documentation",
+      "finding": "GPU commands are generated and input-checked, not rerun. The GPU instructions already disclose this. PushCube uses procedural cube geometry plus Panda/table assets shipped in pinned ManiSkill; do not claim an untested external asset download is necessary."
+    }
+  ],
+  "integration_recommendation": "Copy integration_files/verify_archive.py into the updated repository root, rebuild ARCHIVE_FILES.sha256 after all changes, run verification, and add a concise verification status row. Do not preserve this obsolete ZIP hash as the hash of a newly updated release.",
+  "proposed_archive_verifier_test": {
+    "status": "passed",
+    "command": "python verify_archive.py --root <fresh-extraction>",
+    "verified_files": 468
+  }
+}

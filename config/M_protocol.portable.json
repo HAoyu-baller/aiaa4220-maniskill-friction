@@ -1,0 +1,155 @@
+{
+  "protocol_version": "phase3-M-friction-v1",
+  "status": "prepared_not_formally_trained",
+  "prepared_utc": "2026-11-02T02:37:13.970804+00:00",
+  "question": "Does training across cube-material friction conditions change PPO success, sensitivity, learning efficiency or end-state stability under the same interaction budget?",
+  "phase2_findings_used_to_design_this_study": true,
+  "require_performance_improvement": false,
+  "five_pp_gate_for_training_or_grading": false,
+  "task": "PushCube-v1",
+  "algorithm": "unchanged pinned official PPO",
+  "upstream_commit": "a4a4f9272ad64b1564035874b605ceb687b63ed8",
+  "official_ppo_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+  "frozen_environment_sha256": "92e17089ea395eda3da3fc057f003ede54aa1d475f9f90298a6ac90766d57320",
+  "arms": {
+    "B": "reuse three completed nominal 1m-step baseline models",
+    "M": {
+      "range": [
+        0.5,
+        1.5
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "steps_per_seed": 1000000
+    },
+    "A_phase4_only": {
+      "range": [
+        0.8,
+        1.2
+      ],
+      "same_latents_as_M": true,
+      "status": "range_frozen_now; not launched in phase3"
+    }
+  },
+  "intervention": {
+    "target": "cube collision-material static/dynamic friction coefficients",
+    "nominal_coefficients": 0.30000001192092896,
+    "effective_contact_scale_claim": false,
+    "contact_scope": "cube-table and cube-robot can both change; not gripper-only or tactile-input study",
+    "construction": "late_material, 200 independent cube materials, unused head1 guard, tail0, no refresh",
+    "sampling": "200 equal strata, one PCG64 jitter in each, shuffled across environment indices",
+    "domain_seed": "10000 + training_seed; local RNG isolated from PPO and reset RNG",
+    "temporal_scheme": "fixed per-env throughout each training run; not resampled after resets",
+    "exposure_per_domain": "5000 environment transitions; early-success reset can change completed-episode counts"
+  },
+  "initialization": {
+    "checkpoint": "same-seed archived B ckpt_1.pt at official iteration1/global_step0",
+    "fresh_optimizer": true,
+    "finetune_final_baseline": false,
+    "source_file_sha256_by_seed": [
+      "8d26bbd5834a4e647621a60f2ba213cb5324ab3ce54486c0d7006ee97208f383",
+      "4f7e72be5c4733c345c0d61ee6624f23ac9229627a4b5254111a2999301916a8",
+      "c3bf56846b39e6f0db145d0aa6b91f32671b5d3c633be307a23ce83986440386"
+    ],
+    "require_bitwise_tensor_identity": true
+  },
+  "training": {
+    "num_envs": 200,
+    "rollout_steps": 20,
+    "batch_size": 4000,
+    "iterations": 250,
+    "num_minibatches": 32,
+    "update_epochs": 4,
+    "learning_rate": 0.0003,
+    "gamma": 0.8,
+    "gae_lambda": 0.9,
+    "clip_coef": 0.2,
+    "vf_coef": 0.5,
+    "ent_coef": 0.0,
+    "target_kl": 0.1,
+    "obs_mode": "state",
+    "reward_mode": "normalized_dense",
+    "control_mode": "pd_joint_delta_pos",
+    "partial_reset": true,
+    "reconfiguration_freq": 0,
+    "additional_formal_steps": 3000000
+  },
+  "evaluation": {
+    "dev_bank": 20000,
+    "dev_bank_sha256": "21c53ce46ae831526c86c2b4a5add7da5b83b06a9067e1b1552725b879d77f1c",
+    "parallel_envs": 100,
+    "episodes_per_seed_condition": 100,
+    "full_control_steps": 50,
+    "actor_mean": true,
+    "reconfigure_each_reset": true,
+    "partial_reset": false,
+    "early_success_stop": false,
+    "nominal_checkpoints": [
+      0,
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "final_dev_k_grid": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5
+    ],
+    "nominal_curve_episodes_total": 3300,
+    "additional_custom_grid_episodes_total": 1500,
+    "final_checkpoint_selection": "fixed 1m budget checkpoint, never best checkpoint",
+    "future_common_final_bank": 40000,
+    "future_final_bank_scoring": "deferred until B/M/A all frozen"
+  },
+  "analysis": {
+    "course_primary_metric": "success_once",
+    "primary_summary": "For each training seed, mean over ALL FIVE fixed k values of success_once(M)-success_once(B); then mean/sample SD across three seeds",
+    "also_report": "all five individual conditions, nominal separately, and four nonnominal conditions as declared secondary aggregate",
+    "secondary": [
+      "success_at_end",
+      "official normalized_dense return",
+      "conditional first-success step",
+      "nominal development AUC",
+      "friction response curve",
+      "throughput",
+      "actions and cube trajectories"
+    ],
+    "n_independent_training_seeds": 3,
+    "spread": "sample SD ddof=1; show each seed",
+    "no_seed_or_condition_selection": true,
+    "no_claim_of_statistical_equivalence": true
+  },
+  "execution": {
+    "seed_order": [
+      0,
+      1,
+      2
+    ],
+    "serial_on_same_gpu": true,
+    "recheck_idle_before_each_seed": true,
+    "kill_other_users_jobs": false,
+    "formal_training_default": false,
+    "restart_policy": "refuse incomplete existing output; investigate, keep logs, use explicit new run if needed"
+  },
+  "source_hashes": {
+    "domain_spec.py": "d8eaa316d6cc879ca65bd51d1182ee31bb8f500f483f1aed748c476d67300b7f",
+    "evaluate_friction.py": "6979a1ae2a5709b000d8be8f0f033d56e24fd62b00d994f38d1a55fddf2e15dd",
+    "friction_env.py": "92e17089ea395eda3da3fc057f003ede54aa1d475f9f90298a6ac90766d57320",
+    "phase3_launcher.py": "cb431a72ea1446fdc0a5abc0f8b36d50dbd7a3cfb4e2784c58f93cc9733e48dc",
+    "preflight_friction_training.py": "6ffb738a1b029293e0ffc2cc787239cdc8a5cef565c904043de713b867cf03fe",
+    "run_ppo_friction_logged.py": "7fef87a07c178365265a05a9d026fe41a4861acc65741e6567bfffbdbb8c7754"
+  },
+  "tool_note": "AI assisted preparation; scientific-critical-thinking skill informed protocol review; see protocol_review.txt references."
+}

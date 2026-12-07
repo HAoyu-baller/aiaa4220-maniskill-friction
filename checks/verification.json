@@ -1,0 +1,39 @@
+{
+  "verified_on": "2026-11-09",
+  "scope": "CPU rebuild of reported archived experiments. No simulation or training jobs were launched for package preparation.",
+  "command": "python reproduce.py --out <empty-directory>",
+  "python": "3.12.5",
+  "numpy": "1.26.4",
+  "matplotlib": "3.10.8",
+  "pillow": "11.2.1",
+  "baseline_final_episodes": 300,
+  "phase2_principal_episodes": 1500,
+  "probe_trials": [
+    210,
+    210
+  ],
+  "matched_physics_scenarios": 30,
+  "physics_readback_passed": true,
+  "learning_curve_episodes": 9900,
+  "heldout_cells": 45,
+  "heldout_episodes": 4500,
+  "heldout_steps": 225000,
+  "archived_heldout_tables_compared": 10,
+  "gpu_command_plans_validated_without_execution": 27,
+  "recomputed_table_hashes": {
+    "baseline_bank30000.csv": "fb60860a99fe0ef09e5ed0b607923e5f416817dd62bb1ece3ec2eb4f0c832031",
+    "baseline_sensitivity_bank20000.csv": "8732378ff2b454753cffac42aab408da5ffa913479099973a5b7d70d58fbdf2f",
+    "cell_per_seed.csv": "613644490ba7b88ec0f80b29d83fe566571debba54cc0207d980b717ec3bd09b",
+    "condition_summary.csv": "59651dff93a3a2ff368dbee0a092965affe0e2578409bb903963b0fb420c0520",
+    "dev_vs_heldout.csv": "ddd3d513d0441fcbcec6106b07d269581b6edb081a834f3a8948d1dc06e0a519",
+    "five_k_per_seed.csv": "844fc1205b39080a29712407c0a6928651cf171dc7c4ed2d2f44d202f6fe1a6f",
+    "five_k_summary.csv": "3147fe495b206b7083cb8469f9bca2a8b9f344b64d7546ab1455292e2df0350f",
+    "nominal_auc_and_runtime_per_seed.csv": "3740ecec8e45cbc739eeb3eb0b1c29655326ab6c41b986c69016992b1d5a58d1",
+    "nominal_learning_curve_per_seed.csv": "84a09108bc41fd26982630ab9dd88f8154124496b4346d092a99ebe1a526cfbd",
+    "paired_per_seed.csv": "cc2a9ee5aa52b8193af984592e1b7eae97a0e79acf3bde52045182f879a49f94",
+    "paired_summary.csv": "775917e5337f9c2eba995cff2fe088a23a276db40ef3bff81c13e4d020860cd2",
+    "post_success_cohort.csv": "c6f4b0800347f5c01b4fe0e43baac3d1285d1bc5d81f18898af613d2530dcdad",
+    "post_success_distance.csv": "53fb67e4c99c30a2b1cdefc592a11217b276c4a921c120638a2184e732bc1bbd",
+    "terminal_diagnosis.csv": "346ab3a163cebb9e856e8682bc9ce24654218b1821eb6e067b8170ac11169c48"
+  }
+}

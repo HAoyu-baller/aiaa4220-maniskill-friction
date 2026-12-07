@@ -1,0 +1,8 @@
+{
+  "training_seed": 2,
+  "k": 0.5,
+  "bank_master_seed": 40000,
+  "status": "completed",
+  "original_trajectory_sha256": "fa3003cbe17495d7b1a0109d125b3e5c47712370f45ecbb7d26d74e3e7261766",
+  "note": "Unchanged full arrays from the original evaluation; no new simulation."
+}

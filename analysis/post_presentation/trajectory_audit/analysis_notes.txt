@@ -1,0 +1,51 @@
+EXPLORATORY ARCHIVED-TRAJECTORY ANALYSIS: CUBE ELEVATION
+2026-12-07. This is a post-presentation follow-up, not a preregistered outcome.
+
+Scope and sampling unit
+All 45 held-out evaluation cells and 4,500 episodes are included, with 100 shared scenes at five friction multipliers and three training seeds for each of B/M/A. No policy was trained or simulated for this analysis. Each episode has 50 post-action observations at 20 Hz, plus an initial state. Percentages are averaged equally across the five conditions within each seed, then summarized over the three training seeds. Episode totals are descriptive denominators, not 1,500 independent policy replications. No inferential tests or p-values were selected.
+
+Geometry and measurement definition
+cube_pose records position followed by the SAPIEN scalar-first quaternion (w,x,y,z). The collision shape is a cube with half-size 0.020 m, centered at its actor origin, and the tabletop plane is z=0. For cube rotation R, the lowest vertex height is b = center_z - 0.020*(|R_zx|+|R_zy|+|R_zz|). We call this geometric bottom clearance relative to the tabletop plane. It accounts for tipping: center height alone can increase while a corner remains near the table. A cube resting on a corner can have center_z up to sqrt(3)*0.020 = 0.03464 m with zero geometric bottom clearance.
+
+This is not a recorded contact distance, grasp flag or force measurement. Positive b does not distinguish finger grasp from a bounce, shove, or unsupported flight. A finite table also permits falling off an edge; A seed2/k0.5/scene94 ends below the tabletop plane and is retained. The recorded geometry and the signed plane distance remain defined for that episode, but negative values then do not mean penetration into the tabletop.
+
+We report b>1, 2 and 5 mm, any sampled frame, five or ten consecutive sampled frames, and step 50. Five consecutive samples are five recorded steps (the first and fifth timestamps are 0.20 s apart); this does not establish continuously maintained clearance between samples. The main descriptive proxy here is b>2 mm for >=5 consecutive sampled steps. The thresholds are explicitly exploratory measurement choices, with all three sensitivity thresholds reported. Center height >=25 mm is the task's failed-height boundary, not a grasp detector.
+
+Validation
+Reconstructed official success=(XY distance<0.1 m)&(center_z<0.025 m) matches all 225,000 saved post-step success flags exactly. Cube quaternion norms remain within 1e-4 of unity; normalization precedes support calculations. The analytical bottom formula was independently checked against rotating all eight vertices with the Hamilton quaternion formula in 3,600 sampled saved poses (independent_geometry_check.txt). No episodes were discarded. Sources and hashes are in source_hashes.csv.
+
+Findings
+For >=5 consecutive frames with b>2 mm, B/M/A counts are 56/127/159 of 1,500: 3.73 +/- 0.42%, 8.47 +/- 4.00%, and 10.60 +/- 7.93% (mean +/- sample SD across training seeds). The A seed rates are 1.8%, 17.2%, 12.8%; this is heterogeneous behavior, not evidence that every A policy grasps. A versus M is not consistent in sign across seeds.
+
+Threshold sensitivity, sustained >=5 frames, B/M/A percentages:
+ b>1 mm: 4.40 / 8.60 / 11.20
+ b>2 mm: 3.73 / 8.47 / 10.60
+ b>5 mm: 2.67 / 7.67 / 9.93
+At step 50, b>2 mm occurs in 10/69/144 episodes (0.67/4.60/9.60%). Center_z>=25 mm at any step occurs in 314/889/783 episodes (20.93/59.27/52.20%); M, not A, has the largest count under that loose center-height criterion. This demonstrates why tipping and lifting must be separated.
+
+Among the 159 A episodes meeting the sustained-clearance proxy, 143 succeeded at least once. First b>2 mm occurred after first success in 132 of those 143 episodes, before it in 11, and never at the same step. This is temporal description, not proof of an effect of the success-reset rule. The subset is selected by future trajectory behavior.
+
+Named matched cases (k=1)
+A seed1/scene5: the cube is inside the horizontal target region at steps18-32, with center height25.68-28.22 mm, but bottom clearance only -0.044 to1.616 mm. These frames fail the height criterion while remaining near the table. Geometric clearance>2 mm begins at step34, after the target-region visit; at step50 the center is55.065 mm and the lowest cube vertex is27.891 mm above the tabletop plane. It remains >2 mm for17 consecutive frames.
+
+A seed2/scene35: official success occurs at steps10-11. The cube remains inside the horizontal target circle through step24, where the maximum bottom clearance is only0.331 mm. Geometric clearance>2 mm begins at step30; at step50 center height is77.843 mm and bottom clearance49.952 mm. It remains >2 mm for21 consecutive frames. Thus later complete elevation is established for both cases, but the earlier height-gate failures cannot simply be equated with complete lift-off. case_geometry_timeseries.csv contains all three methods for both matched scenes.
+
+Outcome associations and limits
+The step-50 success rates in sustained-clearance vs other episodes are B5/56 vs1221/1444; M6/127 vs1081/1373; A5/159 vs781/1341. These are descriptive, outcome-dependent subgroups; they do not estimate a causal effect of lifting. Geometry alone also cannot tell whether lifting causes failure, occurs after failure, or is a correlated effect of an action sequence.
+
+At step50, failures solely attributable to the height gate while still inside XY are8/43/31 for B/M/A. Late failures outside the XY target remain the dominant category. Neither the reported demonstration nor an elevation count alone explains the entire group-level success gap.
+
+Suggested interpretation
+The instructor's observation motivates a richer behavioral question: whether the policies solve the endpoint task through distinct contact and motion patterns. The archived geometry supports clear later lifting in the two A demonstration cases and more frequent sustained elevation in the aggregate than B, with substantial seed variation. To label this a grasp-like manipulation mode, combine these measurements with gripper aperture, relative cube-to-TCP motion and visual evidence. Confirming grasp force closure or why randomisation changes mode selection would require contact information or controlled follow-up experiments, which are not present here.
+
+Files
+analyze_elevation.py: reproducible analysis of all archived trajectories; accepts --cells PATH --out PATH.
+export_supplemental.py: reproducible per-cell/case tables and independent geometry check; same CLI, run second.
+elevation_per_episode.csv: all4,500 episode-level measurements.
+elevation_per_seed.csv and elevation_summary.csv: seed-level estimates and uncertainty.
+elevation_per_cell.csv: method/seed/friction-level rates.
+elevation_method_counts.csv: descriptive pooled counts.
+elevation_conditional_success.csv: subgroup denominators and outcomes per seed.
+timecourse_per_cell.csv: group time courses per training seed and friction.
+case_geometry_timeseries.csv: six matched method-case trajectories for review/plotting.
+geometry_checks.csv, independent_geometry_check.txt, source_hashes.csv: validation provenance.

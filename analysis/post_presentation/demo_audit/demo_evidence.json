@@ -1,0 +1,136 @@
+{
+  "presentation": "<COURSE_FOLDER>/pre/Friction Randomisation.pptx",
+  "embedded_video": [
+    {
+      "name": "ppt/media/media1.mp4",
+      "sha256": "3b72765a18eb4f2c4945508097bdd60559f77ad3425298c43d704b8f582ca60b",
+      "bytes": 1835352
+    }
+  ],
+  "standalone_video": "<COURSE_FOLDER>/pre/BMA_Heldout_Demo.mp4",
+  "sha256": "3b72765a18eb4f2c4945508097bdd60559f77ad3425298c43d704b8f582ca60b",
+  "bank": 40000,
+  "selection": "Outcome-selected existing report cases; not prevalence estimates.",
+  "source_manifest": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/video_manifest.json",
+  "source_manifest_sha256": "d52434d8cdad9768b5bb260428ddbd99b10639e0f62219f31865c38423bf38c9",
+  "frame_transform": "Native 512px width; removed top 140px empty background; no generated or retouched scene content.",
+  "panels": [
+    {
+      "method": "A",
+      "seed": 1,
+      "scene": 5,
+      "k": 1,
+      "step": 10,
+      "video_seconds": 7.0,
+      "source_frame": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/s1_scene005_A_step10.png",
+      "source_sha256": "1355534a292ef8cdd278f8092fe0907374db000c700015ca0b5ff5610f265c6b",
+      "height_cm": 2.0000555515289307,
+      "distance_cm": 19.664329528808594,
+      "success": 0
+    },
+    {
+      "method": "A",
+      "seed": 1,
+      "scene": 5,
+      "k": 1,
+      "step": 30,
+      "video_seconds": 11.0,
+      "source_frame": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/s1_scene005_A_step30.png",
+      "source_sha256": "c7fed02f1d6dccabc4b97f233333eb6ff6dd4c80b8023ff3344d6feecf8d938c",
+      "height_cm": 2.5952985286712646,
+      "distance_cm": 8.367602348327637,
+      "success": 0
+    },
+    {
+      "method": "A",
+      "seed": 1,
+      "scene": 5,
+      "k": 1,
+      "step": 50,
+      "video_seconds": 15.0,
+      "source_frame": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/s1_scene005_A_step50.png",
+      "source_sha256": "d27b4afc4d836655ef4359edc2595bea60913fe52d09fb794b1a7779f7a3c921",
+      "height_cm": 5.506458282470703,
+      "distance_cm": 25.980085372924805,
+      "success": 0
+    },
+    {
+      "method": "B",
+      "seed": 1,
+      "scene": 5,
+      "k": 1,
+      "step": 50,
+      "video_seconds": 15.0,
+      "source_frame": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/s1_scene005_B_step50.png",
+      "source_sha256": "802effb02d5e1421c5e70b7b4e0e7ed0cb5eada7c719894d7df2d236ad3ad0d5",
+      "height_cm": 1.9999829530715942,
+      "distance_cm": 4.012689590454102,
+      "success": 1
+    },
+    {
+      "method": "M",
+      "seed": 1,
+      "scene": 5,
+      "k": 1,
+      "step": 50,
+      "video_seconds": 15.0,
+      "source_frame": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/s1_scene005_M_step50.png",
+      "source_sha256": "90316f5ad3296b8437bf13d5cbe1c97c9c10d12f0ea8a0f3d79784ddef3226b6",
+      "height_cm": 1.9999889135360718,
+      "distance_cm": 3.957404851913452,
+      "success": 1
+    },
+    {
+      "method": "A",
+      "seed": 1,
+      "scene": 5,
+      "k": 1,
+      "step": 50,
+      "video_seconds": 15.0,
+      "source_frame": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/s1_scene005_A_step50.png",
+      "source_sha256": "d27b4afc4d836655ef4359edc2595bea60913fe52d09fb794b1a7779f7a3c921",
+      "height_cm": 5.506458282470703,
+      "distance_cm": 25.980085372924805,
+      "success": 0
+    },
+    {
+      "method": "A",
+      "seed": 2,
+      "scene": 35,
+      "k": 1,
+      "step": 10,
+      "video_seconds": 21.2,
+      "source_frame": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/s2_scene035_A_step10.png",
+      "source_sha256": "fb9223f7adc2515617b4a2f83c14c805958a7f5dfe80a1901fdfca2bfa4182c7",
+      "height_cm": 2.2126312255859375,
+      "distance_cm": 9.883991241455078,
+      "success": 1
+    },
+    {
+      "method": "A",
+      "seed": 2,
+      "scene": 35,
+      "k": 1,
+      "step": 20,
+      "video_seconds": 23.2,
+      "source_frame": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/s2_scene035_A_step20.png",
+      "source_sha256": "b73681db1a8048516bbff3ee210d10372c88995482983314c82e28b0a20a65f1",
+      "height_cm": 2.909489631652832,
+      "distance_cm": 5.171332359313965,
+      "success": 0
+    },
+    {
+      "method": "A",
+      "seed": 2,
+      "scene": 35,
+      "k": 1,
+      "step": 30,
+      "video_seconds": 25.2,
+      "source_frame": "<WORKSPACE>/work/template_presentation_20261130/media/heldout_replay_v1/s2_scene035_A_step30.png",
+      "source_sha256": "96cc77a2d22e03e76bc3f40c6544a3b251acd7a7bd98c1371d989a7035041fcb",
+      "height_cm": 3.1276252269744873,
+      "distance_cm": 16.676570892333984,
+      "success": 0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "variant": "custom",
+  "training_seed": 1,
+  "k": 1.0,
+  "checkpoint_sha256": "7a0c9ffe43f0bec7a6ee47b7939d854c9659c10fbdd178cd84416ebc451cf4b3",
+  "bank_sha256": "abaddd8956e86a0079900db0fdee9c9ace227c29acdc21ccd9669084cdb74e72",
+  "source_sha256": "f3689b44e959e7873f394f93b736f0629c372e21b6bd239eb3139783c675e7c9",
+  "friction_env_sha256": "92e17089ea395eda3da3fc057f003ede54aa1d475f9f90298a6ac90766d57320",
+  "official_agent_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+  "deterministic": true,
+  "parameters_updated": false,
+  "reconfigure": true,
+  "partial_reset": false,
+  "auto_reset": false,
+  "episode_steps": 50,
+  "num_envs": 100,
+  "bank_metadata": {
+    "master_seed": 40000
+  }
+}

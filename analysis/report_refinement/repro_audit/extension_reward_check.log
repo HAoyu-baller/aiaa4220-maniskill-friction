@@ -1,0 +1,15 @@
+       mean_return           success_frame_contribution           nonsuccess_shaping_contribution           reaching_contribution           placement_contribution           z_placement_contribution           success_occupancy_pct           nonsuccess_mean_shaping          
+              mean       std                       mean       std                            mean       std                  mean       std                   mean       std                     mean       std                  mean       std                    mean       std
+method                                                                                                                                                                                                                                                                           
+A        29.502998  3.264380                  23.818667  4.757295                        5.684332  1.577683              5.012587  1.458757               0.338629  0.125434                 0.333115  0.121712             47.637333  9.514590                0.214471  0.026860
+B        36.541794  1.795345                  32.155333  2.394669                        4.386458  0.649167              3.540828  0.504810               0.424318  0.100028                 0.421313  0.099979             64.310667  4.789337                0.245736  0.011359
+M        35.190155  1.708515                  30.598000  2.202420                        4.592154  0.568407              3.894010  0.397753               0.351893  0.131346                 0.346251  0.132663             61.196000  4.404839                0.236775  0.013560
+M - B
+      mean_return  success_frame_contribution  nonsuccess_shaping_contribution  reaching_contribution  placement_contribution  z_placement_contribution  success_occupancy_pct  nonsuccess_mean_shaping
+mean    -1.351638                   -1.557333                         0.205696               0.353182               -0.072424                 -0.075062              -3.114667                -0.008961
+std      2.271645                    2.939286                         0.727122               0.606668                0.137089                  0.139561               5.878572                 0.014528
+A - B
+      mean_return  success_frame_contribution  nonsuccess_shaping_contribution  reaching_contribution  placement_contribution  z_placement_contribution  success_occupancy_pct  nonsuccess_mean_shaping
+mean    -7.038794                   -8.336667                         1.297874               1.471760               -0.085688                 -0.088198             -16.673333                -0.031265
+std      4.758928                    6.728316                         2.126019               1.855748                0.197919                  0.193557              13.456632                 0.038153
+max reward residual 1.0996421750952834e-07

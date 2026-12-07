@@ -1,0 +1,38 @@
+Post-success dynamics audit — fixed before computing the new outputs, 7 Dec 2026
+
+Scope: offline, post-hoc analysis of the 45 archived held-out trajectory arrays.
+No training, new evaluation, checkpoint selection, exclusions or primary-metric
+changes. The five friction values and three training seeds retain equal weight.
+
+1. Reconstruct the already published matched early-success cohort: retain a
+   (training seed, friction, scene) combination only if B, M and A each first
+   succeed at state 1..30. Expect 1,392 / 1,500 combinations. Each method aligns
+   to its OWN first success. Follow lags 0..20 (0..1 seconds at 20 Hz).
+2. Describe cube displacement from the first-success state, signed change in
+   horizontal distance to the goal, recorded linear velocity, TCP movement,
+   clipped arm joint-delta commands, gripper position targets, reward and
+   successful-state occupancy. State t is the result of action[t-1] and has
+   reward[t-1]/success[t-1]. Incoming commands include the success-producing
+   command at lag 0. Outgoing commands are reported only at lags 0..19; all
+   20-command interval summaries use actions[first:first+20] and therefore
+   contain commands AFTER first success. No action/state or episode mixing.
+3. For each lag/endpoint, first average eligible scenes within each seed/k cell,
+   then average the five k values equally within seed; report the mean and
+   sample SD of three seed values. Frames/scenes are not independent policies.
+4. Separately tabulate all 1,500 episodes per method into sustained elevation
+   (lowest cube vertex >2 mm in at least five consecutive sampled states) by
+   late failure (success at least once but not at step 50). Report raw 2x2
+   counts and denominators per seed and pooled, and repeat conditional on ever
+   succeeding. Five consecutive 20 Hz samples span 0.20 s between endpoints;
+   no continuous-time or certified-grasp claim follows. Whole-episode exposure
+   is not necessarily before loss of success. Count its onset relative to
+   first success and the start of the final unsuccessful run where relevant.
+5. These are descriptive post-hoc associations, not causal estimates. The
+   training/evaluation reset difference is shared by B/M/A and alone cannot
+   explain their differences. Three seeds and selected early-success episodes
+   limit generalization; no tests or multiple-outcome significance claims.
+
+Verification: verify state dimensions, exact success reconstruction, shared
+initial cube/goal states, controller/observation mapping against pinned sources,
+cohort scene IDs against the existing published table, and all old radial-
+distance curves against the new outputs. Preserve original source file hashes.

@@ -1,0 +1,309 @@
+{
+  "status": "completed",
+  "bank_master_seed": 40000,
+  "bank_sha256": "abaddd8956e86a0079900db0fdee9c9ace227c29acdc21ccd9669084cdb74e72",
+  "purpose": "Post-hoc illustrative replay of two previously evaluated held-out scenes",
+  "selection": "Cases requested from the existing report analysis: seed1 scene5 and seed2 scene35, k=1. Selected using observed outcomes; not a rate estimator.",
+  "source_root": "/mnt<SERVER_PROJECT>/aiaa4220-maniskill/experiments/heldout_final_20261109",
+  "renderer_sha256": "ac4b30e6acdcec51bff0d6c031bda8a3cc427bafd217807d0b07631ce224381e",
+  "friction_env_sha256": "92e17089ea395eda3da3fc057f003ede54aa1d475f9f90298a6ac90766d57320",
+  "policy_execution": false,
+  "training_steps": 0,
+  "new_evaluation_episodes": 0,
+  "physics_integration_calls_during_frame_generation": 0,
+  "initialization_note": "Environment constructors/resets initialize buffers before restoring saved states; no new trajectory is integrated for replay.",
+  "native_control_fps": 20,
+  "montage_fps": 20,
+  "playback_speed": 0.25,
+  "metrics_source": "Original episodes.csv, checked against trajectory.npz success/reward/geometry",
+  "frame_validation": "All state entries, observations and cube pose agree with originals within 1e-5",
+  "clips": [
+    {
+      "seed": 1,
+      "scene": 5,
+      "method": "B",
+      "k": 1,
+      "file": "s1_scene005_B_raw.mp4",
+      "original_episode_metrics": {
+        "training_seed": "1",
+        "variant": "custom",
+        "k": "1.0",
+        "repeat_id": "0",
+        "env_index": "5",
+        "episode_len": "50",
+        "success_once": "1",
+        "success_at_end": "1",
+        "steps_to_first_success": "15",
+        "checkpoint_sha256": "4124d0cb0d841cedf1a2cd71c4a42a18505875a61988aebac187a3fc5293b557",
+        "bank_sha256": "abaddd8956e86a0079900db0fdee9c9ace227c29acdc21ccd9669084cdb74e72",
+        "actual_static_friction": "0.30000001192092896",
+        "actual_dynamic_friction": "0.30000001192092896",
+        "actual_restitution": "0.0",
+        "return": "39.35193634033203"
+      },
+      "source_cell": "/mnt<SERVER_PROJECT>/aiaa4220-maniskill/experiments/heldout_final_20261109/cells/B/s1_k1",
+      "sources": {
+        "episodes.csv": "b0aa3e8fc76f0d8db9d2875f294072d6c3200f64b09a29cb08e090c9bc63ea4f",
+        "states.pt": "283352cc33ca8e4bcb23273aeec572ba4dc45705dfd528d06e594f44ca19473b",
+        "trajectory.npz": "7fe8b1163c54ee2c7d865f0a69d87b4e4f5aa0651ee36d985ea6077bea7d8508"
+      },
+      "max_abs_error": {
+        "state": 1.1920928955078125e-07,
+        "obs": 4.902482032775879e-06,
+        "pose": 0.0
+      },
+      "frames": 51,
+      "elapsed_steps_after_replay": 0,
+      "final_distance": 0.04012689366936684,
+      "final_z": 0.019999830052256584,
+      "first_success_step": 15
+    },
+    {
+      "seed": 1,
+      "scene": 5,
+      "method": "M",
+      "k": 1,
+      "file": "s1_scene005_M_raw.mp4",
+      "original_episode_metrics": {
+        "training_seed": "1",
+        "variant": "custom",
+        "k": "1.0",
+        "repeat_id": "0",
+        "env_index": "5",
+        "episode_len": "50",
+        "success_once": "1",
+        "success_at_end": "1",
+        "steps_to_first_success": "14",
+        "checkpoint_sha256": "d004142bfc84593cc45f4e0c245fd0e5e7992cd5e5728560e032b0853f678769",
+        "bank_sha256": "abaddd8956e86a0079900db0fdee9c9ace227c29acdc21ccd9669084cdb74e72",
+        "actual_static_friction": "0.30000001192092896",
+        "actual_dynamic_friction": "0.30000001192092896",
+        "actual_restitution": "0.0",
+        "return": "35.22014236450195"
+      },
+      "source_cell": "/mnt<SERVER_PROJECT>/aiaa4220-maniskill/experiments/heldout_final_20261109/cells/M/s1_k1",
+      "sources": {
+        "episodes.csv": "e8e38a0d92ead400d5b02b61d753d6ff4e4d12271656ddd9b600461c79388268",
+        "states.pt": "35a9dc209b624892a3f07a91767933584b09f54789e856b016d55e625c0f0470",
+        "trajectory.npz": "ff7ea6ca55753e7f08ea2f2eab60301ed88511acdde85d992c9aab2f739eaa78"
+      },
+      "max_abs_error": {
+        "state": 1.1920928955078125e-07,
+        "obs": 3.978610038757324e-06,
+        "pose": 0.0
+      },
+      "frames": 51,
+      "elapsed_steps_after_replay": 0,
+      "final_distance": 0.03957404941320419,
+      "final_z": 0.01999988965690136,
+      "first_success_step": 14
+    },
+    {
+      "seed": 1,
+      "scene": 5,
+      "method": "A",
+      "k": 1,
+      "file": "s1_scene005_A_raw.mp4",
+      "original_episode_metrics": {
+        "training_seed": "1",
+        "variant": "custom",
+        "k": "1.0",
+        "repeat_id": "0",
+        "env_index": "5",
+        "episode_len": "50",
+        "success_once": "0",
+        "success_at_end": "0",
+        "steps_to_first_success": "",
+        "checkpoint_sha256": "7a0c9ffe43f0bec7a6ee47b7939d854c9659c10fbdd178cd84416ebc451cf4b3",
+        "bank_sha256": "abaddd8956e86a0079900db0fdee9c9ace227c29acdc21ccd9669084cdb74e72",
+        "actual_static_friction": "0.30000001192092896",
+        "actual_dynamic_friction": "0.30000001192092896",
+        "actual_restitution": "0.0",
+        "return": "10.705384254455566"
+      },
+      "source_cell": "/mnt<SERVER_PROJECT>/aiaa4220-maniskill/experiments/heldout_final_20261109/cells/A/s1_k1",
+      "sources": {
+        "episodes.csv": "de24c4103872d1d0232f7b318256df5b3ddc25f64c9119bf687a23c914c67ba4",
+        "states.pt": "a3a66620cf0207e10e007c3c6503b10cc4da76448de8ba90c8f00f388d53fe4b",
+        "trajectory.npz": "67ad8066d856a10c08dcbb7e1ad4f49600d17670e1977cc19f06547375260708"
+      },
+      "max_abs_error": {
+        "state": 1.1920928955078125e-07,
+        "obs": 3.956258296966553e-06,
+        "pose": 0.0
+      },
+      "frames": 51,
+      "elapsed_steps_after_replay": 0,
+      "final_distance": 0.25980085134506226,
+      "final_z": 0.05506458133459091,
+      "first_success_step": null
+    },
+    {
+      "seed": 2,
+      "scene": 35,
+      "method": "B",
+      "k": 1,
+      "file": "s2_scene035_B_raw.mp4",
+      "original_episode_metrics": {
+        "training_seed": "2",
+        "variant": "custom",
+        "k": "1.0",
+        "repeat_id": "0",
+        "env_index": "35",
+        "episode_len": "50",
+        "success_once": "1",
+        "success_at_end": "1",
+        "steps_to_first_success": "11",
+        "checkpoint_sha256": "27b5c849273df25b7799f2df665612e66a8f5e5bb7aa18bf1017358e688f7634",
+        "bank_sha256": "abaddd8956e86a0079900db0fdee9c9ace227c29acdc21ccd9669084cdb74e72",
+        "actual_static_friction": "0.30000001192092896",
+        "actual_dynamic_friction": "0.30000001192092896",
+        "actual_restitution": "0.0",
+        "return": "43.030982971191406"
+      },
+      "source_cell": "/mnt<SERVER_PROJECT>/aiaa4220-maniskill/experiments/heldout_final_20261109/cells/B/s2_k1",
+      "sources": {
+        "episodes.csv": "909245dd0d036224fc10c9f05460c5068201b1680d9aead9a3c9396b47864098",
+        "states.pt": "93e7a1cc8505b7b25274c565f456f6cff62d54dd70979a1fac5cdc264d3f8233",
+        "trajectory.npz": "4c5ff5391a3f92767aac910ff29dd09118aa6c87b13715ec5d71d4f294d591ec"
+      },
+      "max_abs_error": {
+        "state": 1.1920928955078125e-07,
+        "obs": 1.4416873455047607e-06,
+        "pose": 0.0
+      },
+      "frames": 51,
+      "elapsed_steps_after_replay": 0,
+      "final_distance": 0.057005733251571655,
+      "final_z": 0.019999898970127106,
+      "first_success_step": 11
+    },
+    {
+      "seed": 2,
+      "scene": 35,
+      "method": "M",
+      "k": 1,
+      "file": "s2_scene035_M_raw.mp4",
+      "original_episode_metrics": {
+        "training_seed": "2",
+        "variant": "custom",
+        "k": "1.0",
+        "repeat_id": "0",
+        "env_index": "35",
+        "episode_len": "50",
+        "success_once": "1",
+        "success_at_end": "0",
+        "steps_to_first_success": "10",
+        "checkpoint_sha256": "1114630b10c11fe0d7f6e82c59df2882d02894e840e6d16145119e77d71d30a8",
+        "bank_sha256": "abaddd8956e86a0079900db0fdee9c9ace227c29acdc21ccd9669084cdb74e72",
+        "actual_static_friction": "0.30000001192092896",
+        "actual_dynamic_friction": "0.30000001192092896",
+        "actual_restitution": "0.0",
+        "return": "37.594078063964844"
+      },
+      "source_cell": "/mnt<SERVER_PROJECT>/aiaa4220-maniskill/experiments/heldout_final_20261109/cells/M/s2_k1",
+      "sources": {
+        "episodes.csv": "de048f0a06e64a52dad975c5d5630fb453b67bb1433718e05cef9962f5ac2134",
+        "states.pt": "9615d42e9ebcbc7ba6dfcd14cbcf95c38de30c9b9fd1ec04f2a0801f8a9e2566",
+        "trajectory.npz": "1dc04ade6b9816a656f7529a8523a7c4f73184fe88203c6b30af2582e128e78a"
+      },
+      "max_abs_error": {
+        "state": 1.1920928955078125e-07,
+        "obs": 2.4959444999694824e-06,
+        "pose": 0.0
+      },
+      "frames": 51,
+      "elapsed_steps_after_replay": 0,
+      "final_distance": 0.12421910464763641,
+      "final_z": 0.020000392571091652,
+      "first_success_step": 10
+    },
+    {
+      "seed": 2,
+      "scene": 35,
+      "method": "A",
+      "k": 1,
+      "file": "s2_scene035_A_raw.mp4",
+      "original_episode_metrics": {
+        "training_seed": "2",
+        "variant": "custom",
+        "k": "1.0",
+        "repeat_id": "0",
+        "env_index": "35",
+        "episode_len": "50",
+        "success_once": "1",
+        "success_at_end": "0",
+        "steps_to_first_success": "10",
+        "checkpoint_sha256": "649c6a5bfe507d4b65ac20ad2c1bee4699a8e428e23b5d85e5a069e190cb4d2e",
+        "bank_sha256": "abaddd8956e86a0079900db0fdee9c9ace227c29acdc21ccd9669084cdb74e72",
+        "actual_static_friction": "0.30000001192092896",
+        "actual_dynamic_friction": "0.30000001192092896",
+        "actual_restitution": "0.0",
+        "return": "17.101839065551758"
+      },
+      "source_cell": "/mnt<SERVER_PROJECT>/aiaa4220-maniskill/experiments/heldout_final_20261109/cells/A/s2_k1",
+      "sources": {
+        "episodes.csv": "2e3163d9d02b323ef455ed4790693c31ad37c5a83ace612a1b583ad50c8926c9",
+        "states.pt": "7de7e610b19c3ff019a27f75a939cc0ef4a76453b40250ca524e7d1447185767",
+        "trajectory.npz": "c0a7cc57c2a6e3f3caad780f54be411ead867ff3919a0cdbda019c322f82e225"
+      },
+      "max_abs_error": {
+        "state": 1.1920928955078125e-07,
+        "obs": 1.9371509552001953e-06,
+        "pose": 0.0
+      },
+      "frames": 51,
+      "elapsed_steps_after_replay": 0,
+      "final_distance": 0.3412139415740967,
+      "final_z": 0.07784300297498703,
+      "first_success_step": 10
+    }
+  ],
+  "timecodes": [
+    {
+      "start": 0.0,
+      "end": 3.0,
+      "content": "Opening"
+    },
+    {
+      "start": 3.0,
+      "end": 5.0,
+      "content": "Case introduction: seed1 scene5"
+    },
+    {
+      "start": 5.0,
+      "end": 15.2,
+      "content": "0.25x replay seed1 scene5"
+    },
+    {
+      "start": 15.2,
+      "end": 17.2,
+      "content": "Final state seed1 scene5"
+    },
+    {
+      "start": 17.2,
+      "end": 19.2,
+      "content": "Case introduction: seed2 scene35"
+    },
+    {
+      "start": 19.2,
+      "end": 29.4,
+      "content": "0.25x replay seed2 scene35"
+    },
+    {
+      "start": 29.4,
+      "end": 31.4,
+      "content": "Final state seed2 scene35"
+    },
+    {
+      "start": 31.4,
+      "end": 34.4,
+      "content": "Closing"
+    }
+  ],
+  "montage_file": "heldout_BMA_demo.mp4",
+  "duration_seconds": 34.4,
+  "montage_sha256": "618ef3302ded4c7d607c6b8ddae636272f21f63ae4f387066060cde0bf453c83",
+  "decode_check": "passed",
+  "guarded_physics_calls": 0
+}

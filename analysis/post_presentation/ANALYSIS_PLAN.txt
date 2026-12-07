@@ -1,0 +1,39 @@
+Post-presentation exploratory analysis — 7 December 2026
+
+Question: Does the reported grasp-like motion of the narrow-range policy correspond
+to measured gripper closure and cube elevation, and how do these behaviours relate
+descriptively to the discrepancy between reaching and ending in the target?
+
+All analyses reuse existing recordings; no policy is trained or re-evaluated.
+The original primary metric, frozen checkpoints and final test results are retained.
+This is post hoc exploration motivated by presentation feedback, not a new holdout.
+
+Evidence tiers:
+1. Verify the exact demo provenance and inspect unaltered frames.
+2. Measure all 45 held-out cells (3 methods × 3 seeds × 5 frictions × 100 scenes).
+3. Distinguish cube centre elevation from orientation-corrected clearance above
+   the table. Neither, alone, establishes a finger grasp.
+4. Inspect gripper joint opening and object–tool motion if observation layouts
+   are verified against source. Do not infer bilateral contact force from pose.
+5. Diagnose geometric failures and post-success motion, with conditional subsets
+   explicitly labelled. Descriptive associations cannot establish mechanisms.
+
+Unit and uncertainty: each method has three independently trained seeds. Average
+the five conditions equally within seed; show all three seed values, mean and
+sample SD. Scene/friction/frame observations are repeated measurements, not
+additional independent trained policies. Do not hunt for p-values.
+
+Height sensitivity thresholds: centre heights 25, 30, 40, 50 mm; orientation-
+corrected clearance 1, 2, 5 mm. Report threshold definitions and their limitations.
+Finger opening is sum of the two slide joint coordinates, not calibrated physical
+contact-gap measurement. Near-object thresholds, if used, must be explicit and
+described as heuristic descriptors rather than certified grasp detectors.
+
+Case studies: preserve the two already selected presentation cases (nominal
+friction, seed 1 scene 5 and seed 2 scene 35), rather than replacing them with
+the most favourable-looking new examples. Any extra example needs its selection
+rule and identifier disclosed.
+
+Deliverables: updated six-page report body, matching PDF, and a separate supporting
+analysis pack with reproducible scripts, source tables, figure exports, demo frames
+and a concise Chinese interpretation. Preserve the previous report and raw files.

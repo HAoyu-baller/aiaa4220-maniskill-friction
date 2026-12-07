@@ -1,0 +1,7 @@
+{
+  "cells": 45,
+  "episodes": 4500,
+  "max_reward_abs_error": 1.0996421750952834e-07,
+  "threshold": 1e-06,
+  "source_commit": "a4a4f9272ad64b1564035874b605ceb687b63ed8"
+}

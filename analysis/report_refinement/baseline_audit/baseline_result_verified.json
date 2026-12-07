@@ -1,0 +1,20 @@
+{
+  "success_once": {
+    "seed_percentages": [
+      98.0,
+      100.0,
+      92.0
+    ],
+    "mean_percent": 96.66666666666667,
+    "sample_sd_percent": 4.163331998932265
+  },
+  "success_at_end": {
+    "seed_percentages": [
+      64.0,
+      72.0,
+      87.0
+    ],
+    "mean_percent": 74.33333333333333,
+    "sample_sd_percent": 11.67618659209133
+  }
+}

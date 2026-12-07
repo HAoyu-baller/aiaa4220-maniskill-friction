@@ -1,0 +1,139 @@
+POST-SUCCESS AUDIT: RESULTS AND REPORT-READY WORDING
+7 December 2026; archived trajectories only, no new evaluation or training.
+
+Main result
+The new analysis does not make the negative primary result disappear. It makes
+the behavioural difference more precise: arrival can be similar while later
+object motion, gripper commands and successful-state occupancy differ. This
+supports a failure diagnosis, not proof of why PPO chose a contact strategy.
+
+1. Fixed matched early-success cohort
+Exactly 1,392 / 1,500 shared seed/k/scene combinations meet the prior rule:
+all B/M/A first succeed by step 30. All existing scene IDs match. Every method
+aligns to its own first success and is followed for 20 more steps (one second).
+Five friction-cell means are equally weighted within seed; numbers below are
+mean +/- sample SD of the three trained-seed means. The 1-second endpoint is
+not the same as step50 in every episode. The figure and CSVs are unsmoothed.
+
+                                   B                 M                 A
+Goal distance at first success, mm 91.35 +/- 1.18    90.82 +/- 0.81    91.59 +/- 0.55
+Goal distance at +1 second, mm     55.44 +/-15.31    54.41 +/-10.77    88.86 +/-23.95
+Signed radial change, mm          -35.91 +/-15.50  -36.41 +/-11.58    -2.72 +/-24.14
+Cube 3D displacement at +1s, mm   122.39 +/-11.84   126.58 +/-11.58   153.12 +/-17.88
+Cube path over next 1s, mm       128.81 +/-14.89   149.95 +/-13.57   166.31 +/-18.41
+Cube speed at +1s, mm/s           17.02 +/-19.24    51.54 +/-23.43    51.70 +/-42.10
+TCP path over next 1s, mm        203.27 +/-49.29   280.39 +/-98.71   283.44 +/-110.02
+Step reward at +1s                .8951 +/-.0808    .8868 +/-.1304    .6338 +/-.1645
+Average reward next 20 steps      .9439 +/-.0534    .9115 +/-.0563    .8279 +/-.0413
+Successful at +1s, %             86.84 +/-10.12    85.71 +/-16.51    54.39 +/-23.12
+Success at ALL next20 states, %  76.98 +/-19.69    52.25 +/-19.72    28.03 +/- 7.23
+Arm command norm next20, rad      .1515 +/-.0133    .1504 +/-.0110    .1588 +/-.0140
+Per-finger target next20, mm       7.48 +/- 4.85     7.08 +/- 1.30     4.39 +/- 3.84
+
+Interpretation: the cube initially moves closer to the target centre in every
+method, then the mean distance increases again. At one second, B/M still have
+similar mean goal distance, whereas A has larger displacement and lower
+reward/success. Scalar world displacement is not itself failure or radial
+overshoot: all three groups start near the success-region boundary. The
+direction and success criteria must be interpreted together. M often has
+intermediate losses of success but returns by this endpoint: its continuously
+successful fraction is lower than its endpoint-success fraction. We do not
+equate successful-state occupancy with uninterrupted retention.
+
+Arm command norm is ||0.1*clip(a_arm,-1,1)||2 for seven joints, in radians of
+requested delta-position. It is not velocity, torque or realized motion.
+Values remain nonzero for all methods; similar magnitudes do not identify
+which directional/contact/feedback differences explain A's trajectory.
+The mean A outgoing per-finger target falls from10.57 +/-1.95 mm at first
+success to -0.93 +/-6.93 mm at0.95s. At0.95s B/M target8.02 +/-5.77 and
+9.97 +/-1.09 mm. These are commands: the controller permits -10mm targets
+while physical joints are limited to0..40mm. Negative targets express closing
+intent, not negative measured position or certified finger grasp. The large
+SD and different seed behaviours must remain visible.
+
+2. Elevation and late-failure association: complete raw denominators
+Exposure: lowest cube vertex>2mm in>=5 consecutive post-step samples; five
+20Hz samples span0.20s. Outcome: success once but not at final step50.
+
+All episodes (1,500 per method):
+  B exposed30/56=53.57%; unexposed211/1444=14.61%.
+  M exposed82/127=64.57%; unexposed292/1373=21.27%.
+  A exposed138/159=86.79%; unexposed553/1341=41.24%.
+All-episode not-late-failure includes never-successful episodes. Never-success
+counts within exposed/unexposed are B21/12, M39/0, A16/7. Therefore also show
+the conditional view to avoid interpreting all-episode counts as conditional
+failure-after-arrival probabilities.
+
+Among ever-successful episodes only:
+  B exposed30/35=85.71%; unexposed211/1432=14.73%.
+  M exposed82/88=93.18%; unexposed292/1373=21.27%.
+  A exposed138/143=96.50%; unexposed553/1334=41.45%.
+The whole-episode exposure may occur after failure. These are post-hoc
+descriptive associations, not prospective causal risk estimates. They cannot
+be treated as independent-policy inference from thousands of trials.
+
+All-episode raw counts per seed (exposed late/total; unexposed late/total):
+  B seed0 13/17;125/483   seed1 17/21;78/479    seed2 0/18;8/482
+  M seed0 30/62;27/438   seed1 40/43;103/457   seed2 12/22;162/478
+  A seed0 9/9;131/491    seed1 65/86;170/414   seed2 64/64;252/436
+These fractions pool raw scene counts within seed, with denominators shown;
+they are not averages of conditional per-friction subgroup rates. The complete
+2x2 table and cell/seed counts are in elevation_latefailure_2x2.csv and risks.csv.
+
+3. Temporal direction and coverage limit the lifting explanation
+For episodes that have BOTH exposure and late failure, compare the first
+sample of the first qualifying >=5-frame elevation run with final failure
+onset (the state immediately after the last successful state):
+        Elevation starts BEFORE / SAME / AFTER final failure onset
+  B:    14 / 4 / 12     (30 episodes)
+  M:    41 / 7 / 34     (82 episodes)
+  A:     2 / 8 /128     (138 episodes)
+Thus128/138 A qualifying lifts begin AFTER the final loss of success. The
+geometry often identifies subsequent behaviour rather than the trigger for
+losing success; near-table tilting or XY departure may precede full elevation.
+Moreover553/691 A late failures have no qualifying elevation event at all.
+Lifting is therefore neither a complete explanation for A's final failures
+nor evidence that grasping itself caused the deficit. Only contact-force
+logging or intervention could identify stronger mechanisms. Reset-on-success
+during training is shared by all three methods; it alone cannot explain their
+differences. A narrow range may correlate with a contact strategy in some
+seeds, but this experiment does not isolate that cause.
+
+Suggested main-text insertion (about85 words)
+Using the same 1,392 matched early-success combinations, one second after
+first success the cube had moved 122+/-12/127+/-12/153+/-18mm for B/M/A.
+Normalized step reward, initially 1, was 0.895+/-0.081/0.887+/-0.130/0.634+/-0.165.
+Arm-command norms over that second were similar (0.152/0.150/0.159rad); their
+magnitudes do not identify a causal explanation for the differing trajectories.
+A also issued progressively tighter gripper targets. This post-hoc conditional
+analysis has three trained seeds per method and supports a behavioural
+diagnosis, not a causal account.
+
+Suggested elevation paragraph (about60 words)
+Sustained elevation co-occurred with late failure in 138/159 A episodes, versus
+553/1,341 without it. However, in 128/138 exposed late failures, the qualifying
+elevation run began after the final loss of success; 553/691 A late failures
+had no qualifying elevation. Elevation is thus an informative behavioural
+marker, not a sufficient or established causal explanation of the endpoint
+deficit. The association is post hoc and includes only three trained seeds.
+
+Figure caption
+Post-success dynamics in the fixed matched early-success cohort (1,392 shared
+seed/friction/scene combinations). Each method is aligned at its own first
+successful state. Lines and shaded bands show mean and sample SD across three
+training seeds, after equally averaging five friction-cell means within each
+seed. State/reward panels include lags 0..20; command panels show the outgoing
+commands at lags 0..19. Arm norm is the scaled, clipped seven-joint delta-target
+norm; gripper value is each finger's absolute target, which may be commanded
+below the physical lower limit. Commands are not measured velocities or proof
+of a grasp. The dotted 100 mm line marks the horizontal success boundary; the
+separate height condition still applies. The subset and analyses are post hoc.
+
+Files and validation
+post_success_dynamics.png (400DPI) and.pdf are the final 6-panel figure, inspected
+for readable labels at 6.5 in width. endpoint_summary.csv includes all exact
+means, SD and seed values; aligned_summary.csv has all lag values. methods.txt
+describes every column, temporal alignment and aggregation. Script arguments
+are portable. Existing cohort IDs agree exactly, old distance curves differ
+by at most 7.95e-10m, and all 4,500 outcome/elevation labels match the independent
+earlier audit. Every original input file is listed by relative path and SHA256.

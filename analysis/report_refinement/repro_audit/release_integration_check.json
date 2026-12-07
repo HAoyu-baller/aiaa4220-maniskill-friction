@@ -1,0 +1,18 @@
+{
+  "source_archive_sha256": "bd0ba2ab0f38ab75d91c68828a1102b651f765fe7c373ea4a55244b04b5eb3cc",
+  "prior_files_preserved_byte_for_byte": 467,
+  "prior_files_intentionally_updated": [
+    "ARCHIVE_FILES.sha256",
+    "README.md"
+  ],
+  "final_supporting_files_match_working_final": true,
+  "new_wrapper_execution_status": "passed",
+  "new_csv_comparisons": 14,
+  "full_original_npz_hash_matches": 45,
+  "heldout_episodes_checked": 4500,
+  "matched_combinations": 1392,
+  "staged_execution_log": "final_refinement_check/REFINEMENT_REPRODUCTION_CHECK.json",
+  "new_training_steps": 0,
+  "new_simulator_episodes": 0,
+  "archive_scope": "Computational reproduction inputs and documented outputs, not every historical video or training log."
+}
